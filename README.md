@@ -35,6 +35,14 @@
 Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
 ```
 
+### مسیر دقیق فایل `vehicles.txt`
+
+- **LarpMoreBetter:** `<پوشه LarpMoreBetter>\bin\mods\ALI TRAINER\vehicles.txt` یا `<پوشه LarpMoreBetter>\mods\ALI TRAINER\vehicles.txt` (اگر پوشه `mods` در ریشه لانچر باشد).
+- **Kerosene اصلی:** در مسیرهای بالا نام پوشه `ALI TRAINER` را با `Kerosene` جایگزین کنید.
+- **VODKA:** `%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt` یا `%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt`.
+
+برنامه `V2VI_CarPorter.exe` خودش این مسیرها را هم جست‌وجو می‌کند؛ می‌توانید از دکمه‌های بکاپ و افزودن آن استفاده کنید.
+
 ---
 
 ## 🔗 لینک‌های رسمی و تأییدشده ابزارها
@@ -142,5 +150,7 @@ Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
 Unofficial community guide (Persian-first, with an **فارسی / English** toggle on the GitHub Pages site) documenting how to convert the **Peugeot 405** GTA V add-on mod (`dlc.rpf` from [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases), `32.80 MiB` / `34,390,528 bytes`, SHA-256: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`) into GTA VI PC-port (`VODKA` / `LarpMoreBetter`) using **Czft v1.7.0**, **s21carloader**, `carloader.dll`, and **Kerosene** / **ALI TRAINER**.
 
 > **Downloads:** Both files are published as GitHub Release assets. Use the Releases links above for the latest version.
+
+The `vehicles.txt` file is under `<LarpMoreBetter folder>\bin\mods\ALI TRAINER\` (or `<LarpMoreBetter folder>\mods\ALI TRAINER\` if `mods` is in the launcher root). Replace `ALI TRAINER` with `Kerosene` for the original trainer. For VODKA, use `%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt` or `%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt`. `V2VI_CarPorter.exe` also searches these locations and can back up or add the entry.
 
 Documentation and HTML template are licensed under the [MIT License](LICENSE).

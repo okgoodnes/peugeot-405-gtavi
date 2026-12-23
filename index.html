@@ -533,6 +533,15 @@
       border-radius: var(--radius-sm);
       overflow: hidden;
     }
+    .vehicle-path-guide {
+      margin-top: 12px;
+      padding: 14px;
+      background: rgba(7, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .vehicle-path-guide h3 { font-size: 1rem; margin-bottom: 8px; }
+    .vehicle-path-guide p { margin-top: 8px; color: var(--text-muted); overflow-wrap: anywhere; }
 
     .code-block-header {
       display: flex;
@@ -1234,6 +1243,12 @@
           </div>
           <pre><code>Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405</code></pre>
         </div>
+        <div class="vehicle-path-guide">
+          <h3 data-i18n="vehLocationTitle">📂 مسیر دقیق فایل vehicles.txt</h3>
+          <p data-i18n="vehLocationLmb">در LarpMoreBetter: <code>&lt;پوشه LarpMoreBetter&gt;\bin\mods\ALI TRAINER\vehicles.txt</code> (یا <code>&lt;پوشه LarpMoreBetter&gt;\mods\ALI TRAINER\vehicles.txt</code> اگر پوشه mods در ریشه باشد). اگر Kerosene اصلی را دارید، نام پوشه <code>ALI TRAINER</code> را با <code>Kerosene</code> جایگزین کنید.</p>
+          <p data-i18n="vehLocationVodka">در VODKA: <code>%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt</code> یا <code>%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt</code>.</p>
+          <p data-i18n="vehLocationTool">ابزار <code>V2VI_CarPorter.exe</code> این مسیرها را هم جست‌وجو می‌کند؛ می‌توانید از دکمه‌های بکاپ و افزودن آن استفاده کنید.</p>
+        </div>
 
         <div class="warning-callout">
           <div class="warning-icon" aria-hidden="true">🛑</div>
@@ -1450,6 +1465,10 @@
           dWoodC: "کلاسیک / متفرقه", dMid: "🟡 متوسط", dWoodN: "ممکن است در گام ۶ نیاز به مخفی‌سازی بیشتری داشته باشد",
           dBufC: "ماسل / قدرتی", dBufN: 'هندلینگ سنگین‌تر؛ با <span class="ar-chip">الموتر على السيارة</span> تراز بدنه را چک کنید',
           vehHeader: "📄 خط آماده برای فایل vehicles.txt (اسپاون با Kerosene / منوی F4)",
+          vehLocationTitle: "📂 مسیر دقیق فایل vehicles.txt",
+          vehLocationLmb: 'در LarpMoreBetter: <code>&lt;پوشه LarpMoreBetter&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</code> (یا <code>&lt;پوشه LarpMoreBetter&gt;\\mods\\ALI TRAINER\\vehicles.txt</code> اگر پوشه mods در ریشه باشد). اگر Kerosene اصلی را دارید، نام پوشه <code>ALI TRAINER</code> را با <code>Kerosene</code> جایگزین کنید.',
+          vehLocationVodka: 'در VODKA: <code>%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</code> یا <code>%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</code>.',
+          vehLocationTool: 'ابزار <code>V2VI_CarPorter.exe</code> این مسیرها را هم جست‌وجو می‌کند؛ می‌توانید از دکمه‌های بکاپ و افزودن آن استفاده کنید.',
           warnTitle: "هشدار اجباری ایمنی سیو بازی (Black Screen)",
           warnDesc: 'قبل از حذف مود پژو ۴۰۵ از تب <span class="ar-chip">سياراتي المركّبة</span>، <strong>حتماً خودرو را داخل بازی بفروشید و یک‌بار بازی را ذخیره (Save) کنید!</strong> حذف مستقیم ماشین Add-on وقتی هنوز در گاراژ یا سیو فعال است می‌تواند باعث صفحه سیاه هنگام لود سیو شود.',
           faqTitle: "🛠️ ماتریس عیب‌یابی سریع",
@@ -1566,6 +1585,10 @@
           dWoodC: "Classic / Misc", dMid: "🟡 Medium", dWoodN: "May need extra hidden parts in Step 6",
           dBufC: "Muscle / Heavy", dBufN: 'Check alignment with <span class="ar-chip">الموتر على السيارة</span>',
           vehHeader: "📄 Ready-to-append vehicles.txt entry",
+          vehLocationTitle: "📂 Exact vehicles.txt locations",
+          vehLocationLmb: 'For LarpMoreBetter: <code>&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</code> (or <code>&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</code> if mods is in the root). If you use the original Kerosene trainer, replace <code>ALI TRAINER</code> with <code>Kerosene</code>.',
+          vehLocationVodka: 'For VODKA: <code>%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</code> or <code>%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</code>.',
+          vehLocationTool: '<code>V2VI_CarPorter.exe</code> also searches these locations; you can use its Backup and Add buttons.',
           warnTitle: "Mandatory Save-Game Safety Warning (Black Screen)",
           warnDesc: 'Before deleting the add-on from <span class="ar-chip">سياراتي المركّبة</span>, <strong>sell the car in-game and save first!</strong> Deleting an active add-on can cause black-screen save loads.',
           faqTitle: "🛠️ Troubleshooting Matrix",
