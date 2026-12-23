@@ -4,8 +4,13 @@
 - سورس سایت: index.html
 - فایل‌های تصویری: assets/
 - دانلودهای سایت: از GitHub Releases (لینک دانلود مستقیم آخرین نسخه در خود صفحه است)
-- سایت: https://okgoodnes.github.io/peugeot-405-gtavi/
+- نشانی سایت پس از فعال‌سازی Pages: https://okgoodnes.github.io/peugeot-405-gtavi/
 - انتشارها: https://github.com/okgoodnes/peugeot-405-gtavi/releases
+
+برای فعال‌سازی اولیه سایت:
+1. در مخزن، Settings → Pages را باز کنید.
+2. در بخش Build and deployment، گزینه Deploy from a branch را انتخاب کنید.
+3. شاخه main و پوشه /(root) را انتخاب کرده و Save را بزنید.
 
 برای انتشار نسخه جدید:
 1. فایل‌های موردنیاز را به یک Release جدید در مخزن اضافه کنید.
