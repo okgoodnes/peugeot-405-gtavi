@@ -2,19 +2,20 @@
 
 > **⚠️ مستندسازی غیررسمی جامعه کاربران:** این مخزن هیچ وابستگی به Rockstar Games ندارد. تمام مسیرهای شخصی در اسکرین‌شات‌ها پاک‌سازی شده‌اند.
 
-مستندسازی کامل به زبان **فارسی** (به‌همراه خلاصه انگلیسی در انتها) برای تبدیل و نصب مود **پژو ۴۰۵** با ابزار **`Czft v1.7.0`**، **`s21carloader`**، **`carloader.dll`** و **`Kerosene` / `ALI TRAINER`** روی لانچرهای **`VODKA`** و **`LarpMoreBetter`**.
+مستندسازی کامل به زبان **فارسی** (به‌همراه خلاصه انگلیسی در انتها) برای تبدیل و نصب مود **پژو ۴۰۵** با ابزار **`Czft v1.7.0`**، **`s21carloader`**، **`carloader.dll`** و **`Kerosene` / `ALI TRAINER`** روی لانچرهای **`VODKA`** و **`LarpMoreBetter`**. [باز کردن سایت راهنما](https://okgoodnes.github.io/peugeot-405-gtavi/).
 
 ---
 
-## ⬇️ دانلود فایل مود پژو ۴۰۵ (`dlc.rpf`)
+## ⬇️ دانلود فایل‌ها (مود پژو ۴۰۵ + ابزار V2VI CarPorter)
 
-| مشخصه | مقدار |
-| --- | --- |
-| فایل دانلود | [**`downloads/dlc.rpf`**](./downloads/dlc.rpf) |
-| حجم دقیق فایل | **`32.80 MiB`** (`34.39 MB` / `34,390,528 bytes`) |
-| هش **`SHA-256`** | `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20` |
+| فایل | حجم دقیق | هش **`SHA-256`** | آپلود در GitHub |
+| --- | --- | --- | --- |
+| [**دانلود V2VI_CarPorter.exe**](https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/V2VI_CarPorter.exe) *(v2.2)* | **`6.10 MiB`** (`6.40 MB` / `6,398,464 bytes`) | `8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90` | GitHub Releases |
+| [**دانلود dlc.rpf**](https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/dlc.rpf) *(پژو ۴۰۵)* | **`32.80 MiB`** (`34.39 MB` / `34,390,528 bytes`) | `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20` | GitHub Releases |
 
-> **نکته انتشار در GitHub:** چون حجم `dlc.rpf` بیشتر از **۲۵ مگابایت** است، آپلودر مرورگر GitHub (`Upload files`) آن را قبول نمی‌کند. برای انتشار آنلاین، یا آن را با **GitHub Desktop / Git CLI** مستقیم در `downloads/` قرار دهید (کمتر از سقف ۱۰۰MB گیت)، یا در بخش **Releases** آپلود کنید.
+[مشاهده همه نسخه‌ها در GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases).
+
+> **`V2VI_CarPorter.exe` (نسخه v2.2)** به‌صورت خودکار پیش‌نیازهای **`s21carloader`**، **`Czft`** و **`Kerosene`** را آماده می‌کند و راهنمای **عربی ← فارسی Czft** را داخل خودش دارد.
 
 ---
 
@@ -138,8 +139,8 @@ Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
 
 ## 🇬🇧 English Summary
 
-Unofficial community guide (Persian-first, with an **فارسی / English** toggle on the GitHub Pages site) documenting how to convert the **Peugeot 405** GTA V add-on mod (`./downloads/dlc.rpf`, `32.80 MiB` / `34,390,528 bytes`, SHA-256: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`) into GTA VI PC-port (`VODKA` / `LarpMoreBetter`) using **Czft v1.7.0**, **s21carloader**, `carloader.dll`, and **Kerosene** / **ALI TRAINER**.
+Unofficial community guide (Persian-first, with an **فارسی / English** toggle on the GitHub Pages site) documenting how to convert the **Peugeot 405** GTA V add-on mod (`dlc.rpf` from [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases), `32.80 MiB` / `34,390,528 bytes`, SHA-256: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`) into GTA VI PC-port (`VODKA` / `LarpMoreBetter`) using **Czft v1.7.0**, **s21carloader**, `carloader.dll`, and **Kerosene** / **ALI TRAINER**.
 
-> **GitHub Upload Note:** Because `dlc.rpf` exceeds GitHub's 25 MB web-uploader limit, push it via Git CLI / GitHub Desktop (under Git's 100 MB limit) or upload it as a GitHub Release asset.
+> **Downloads:** Both files are published as GitHub Release assets. Use the Releases links above for the latest version.
 
 Documentation and HTML template are licensed under the [MIT License](LICENSE).

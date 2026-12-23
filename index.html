@@ -728,6 +728,37 @@
       .dl-card { grid-template-columns: 1fr; }
       .dl-btn { width: 100%; }
     }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .dl-card.stacked {
+      grid-template-columns: 1fr;
+      align-items: start;
+      align-content: space-between;
+      height: 100%;
+    }
+
+    .dl-card.carporter {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.13), rgba(167, 139, 250, 0.08) 55%, rgba(15, 22, 37, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.12);
+    }
+
+    .dl-btn.cyan {
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+      width: 100%;
+    }
+
+    .dl-btn.cyan:hover {
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+    }
+
+    .dl-card.stacked .dl-btn { width: 100%; }
   </style>
 </head>
 <body>
@@ -802,24 +833,47 @@
     </section>
 
 
-    <!-- Direct Download Card -->
+    <!-- Direct Download Cards -->
     <section id="download">
-      <div class="dl-card">
-        <div class="dl-info">
-          <h2 data-i18n="dlTitle">⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)</h2>
-          <p data-i18n="dlDesc">فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.</p>
-          <div class="dl-meta-row">
-            <span class="info-pill emerald">32.80 MiB (34.39 MB)</span>
-            <span class="info-pill cyan">34,390,528 bytes</span>
+      <div class="dl-grid">
+        <div class="dl-card stacked">
+          <div class="dl-info">
+            <h2 data-i18n="dlTitle">⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)</h2>
+            <p data-i18n="dlDesc">فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.</p>
+            <div class="dl-meta-row">
+              <span class="info-pill emerald">32.80 MiB (34.39 MB)</span>
+              <span class="info-pill cyan">34,390,528 bytes</span>
+            </div>
+            <div class="sha-row">
+              <strong>SHA-256:</strong>
+              <span class="sha-text">f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20</span>
+              <button class="mini-copy" type="button" data-copy="f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20" data-i18n="copyShort">کپی</button>
+            </div>
           </div>
-          <div class="sha-row">
-            <strong>SHA-256:</strong>
-            <span class="sha-text">f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20</span>
-            <button class="mini-copy" type="button" data-copy="f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20" data-i18n="copyShort">کپی</button>
-          </div>
+          <a class="dl-btn" href="https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/dlc.rpf" data-i18n="dlButton">⬇️ دانلود dlc.rpf</a>
         </div>
-        <a class="dl-btn" href="./downloads/dlc.rpf" download="dlc.rpf" data-i18n="dlButton">⬇️ دانلود dlc.rpf</a>
+
+        <div class="dl-card stacked carporter">
+          <div class="dl-info">
+            <h2 data-i18n="cpTitle">🧰 دانلود V2VI CarPorter v2.2 (همه‌کاره)</h2>
+            <p data-i18n="cpDesc">نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft.</p>
+            <div class="dl-meta-row">
+              <span class="info-pill cyan">6.10 MiB (6.40 MB)</span>
+              <span class="info-pill purple">6,398,464 bytes</span>
+              <span class="info-pill emerald" data-i18n="cpUploadPill">✅ زیر 25MB</span>
+            </div>
+            <div class="sha-row">
+              <strong>SHA-256:</strong>
+              <span class="sha-text">8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90</span>
+              <button class="mini-copy" type="button" data-copy="8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90" data-i18n="copyShort">کپی</button>
+            </div>
+          </div>
+          <a class="dl-btn cyan" href="https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/V2VI_CarPorter.exe" data-i18n="cpButton">⬇️ دانلود V2VI_CarPorter.exe</a>
+        </div>
       </div>
+      <p class="section-head">
+        <a class="dl-btn" href="https://github.com/okgoodnes/peugeot-405-gtavi/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseButton">📦 مشاهده همه نسخه‌ها / View all releases</a>
+      </p>
     </section>
 
     <!-- Front-and-center Persian guide for Arabic Czft UI -->
@@ -1407,10 +1461,15 @@
           i5: 'تکرار <span class="path-chip">ViceHook.dll</span>', c5: "کرش یا لود نشدن ترینر", f5: 'فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> در محیط بازی نگه دارید.',
           i6: "صفحه سیاه هنگام لود سیو", c6: "حذف مود قبل از فروش ماشین", f6: 'قبل از حذف از <span class="ar-chip">سياراتي المركّبة</span>، ماشین را داخل بازی بفروشید و Save بگیرید.',
           disclaimerTitle: "⚠️ سلب مسئولیت غیررسمی:",
-          disclaimerText: "این صفحه صرفاً یک مستندسازی غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل dlc.rpf موجود در downloads/ توسط خود کاربر ارائه شده است؛ هیچ فایل اصلی بازی یا فایل .dll شخص ثالث در این بسته قرار ندارد.",
+          disclaimerText: "این صفحه صرفاً یک مستندسازی غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل dlc.rpf از طریق GitHub Releases و توسط کاربر ارائه شده است؛ هیچ فایل اصلی بازی یا فایل .dll شخص ثالث در این مخزن قرار ندارد.",
           dlTitle: "⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)",
           dlDesc: 'فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.',
           dlButton: "⬇️ دانلود dlc.rpf",
+          cpTitle: "🧰 دانلود V2VI CarPorter v2.2 (همه‌کاره)",
+          cpDesc: 'نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft.',
+          cpUploadPill: "✅ زیر 25MB",
+          cpButton: "⬇️ دانلود V2VI_CarPorter.exe",
+          releaseButton: "📦 مشاهده همه نسخه‌ها / View all releases",
           footerCopy: "تحت مجوز MIT برای قالب HTML و مستندات."
         },
         en: {
@@ -1518,10 +1577,15 @@
           i5: 'Duplicate <span class="path-chip">ViceHook.dll</span>', c5: "Hook conflict / crash", f5: 'Keep <strong>only one</strong> copy of <span class="path-chip">ViceHook.dll</span>.',
           i6: "Black-screen save load", c6: "Removed car while owned", f6: 'Always sell in-game and save before deleting from <span class="ar-chip">سياراتي المركّبة</span>.',
           disclaimerTitle: "⚠️ Unofficial Community Disclaimer:",
-          disclaimerText: "This page is an unofficial community guide and is not affiliated with Rockstar Games. The dlc.rpf file inside downloads/ is user-provided; no base game assets or third-party .dll executables are included.",
+          disclaimerText: "This page is an unofficial community guide and is not affiliated with Rockstar Games. The user-provided dlc.rpf is available from GitHub Releases; no base game assets or third-party .dll executables are included in this repository.",
           dlTitle: "⬇️ Download Peugeot 405 Mod (dlc.rpf)",
           dlDesc: 'User-provided dlc.rpf ready for step <span class="ar-chip">1. الموتر</span> in Czft. Note: over 25 MB, so publish via GitHub Releases or Git CLI rather than browser upload.',
           dlButton: "⬇️ Download dlc.rpf",
+          cpTitle: "🧰 Download V2VI CarPorter v2.2 (All-in-One)",
+          cpDesc: 'Auto-prepares <span class="path-chip">s21carloader</span>, <span class="path-chip">Czft</span>, and <span class="path-chip">Kerosene</span> with the built-in Arabic→Persian Czft guide.',
+          cpUploadPill: "✅ Under 25MB",
+          cpButton: "⬇️ Download V2VI_CarPorter.exe",
+          releaseButton: "📦 View all releases / همه نسخه‌ها",
           footerCopy: "MIT Licensed documentation and HTML template."
         }
       };
