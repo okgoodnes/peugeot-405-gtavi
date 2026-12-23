@@ -15,21 +15,33 @@
 
 > **`V2VI_CarPorter.exe` (نسخه v2.2)** به‌صورت خودکار پیش‌نیازهای **`s21carloader`**، **`Czft`** و **`Kerosene`** را آماده می‌کند و راهنمای **عربی ← فارسی Czft** را داخل خودش دارد.
 
-[مشاهده همه نسخه‌ها در GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases).
-
 ---
 
-## 🎯 اطلاعات سریع اسپاون (Spawn Quick Reference)
+## 🎯 اطلاعات سریع اسپاون و مسیر `vehicles.txt` (Spawn Quick Reference)
+
+> **⚠️ نکته مهم درباره هش و نام اسپاون:** مقادیر `pegout` و `0x6933BDCEB0D48ED1` فقط **نمونه (Example)** یک تبدیل هستند! **نام اسپاون و هش ۶۴ بیتی برای هر کاربر/تبدیل متفاوت است** و دقیقاً در **پنجره پیام موفقیت برنامه `Czft`** بلافاصله بعد از کلیک روی **`حوّل وركّب`** نمایش داده می‌شود.
 
 | مشخصه | مقدار |
 | --- | --- |
-| نام اسپاون (`Spawn Name`) | `pegout` |
-| هش مدل (`Model Hash`) | `0x6933BDCEB0D48ED1` |
+| نام اسپاون — **نمونه** (`Spawn Name`) | `pegout` *(مقدار واقعی خود را از پیام موفقیت `Czft` بردارید)* |
+| هش مدل — **نمونه** (`Model Hash`) | `0x6933BDCEB0D48ED1` *(برای هر تبدیل متفاوت است)* |
 | خودروی پایه پیشنهادی (پاک و بدون بیرون‌زدگی) | `greta` |
 | خودروی پایه متعادل (دو دیفرانسیل AWD) | `sultan` |
 | جایگزین پرسرعت | `schafter3` / `vstr` |
+| مسیر **`vehicles.txt`** در **`LarpMoreBetter`** | `<LMB>\bin\mods\ALI TRAINER\vehicles.txt` *(یا `<LMB>\mods\ALI TRAINER\vehicles.txt` اگر `mods` در ریشه باشد؛ برای Kerosene جایگزین کنید)* |
+| مسیر **`vehicles.txt`** در **`VODKA`** | `%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt` یا `%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt` |
 
-خط آماده برای اضافه کردن به فایل `vehicles.txt`:
+**قالب کلی برای ویرایش و قرار دادن در `vehicles.txt`:**
+
+```text
+# فارسی:
+Coupes & Sedans|<نام_اسپاون_شما>|<کد_هش_شما>|name=Peugeot 405
+
+# English:
+Coupes & Sedans|<your_spawn_name>|<your_64bit_hash>|name=Peugeot 405
+```
+
+**نمونه واقعی یک تبدیل (Example):**
 
 ```text
 Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405

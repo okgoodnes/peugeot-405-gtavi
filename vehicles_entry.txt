@@ -1,1 +1,14 @@
+# vehicles.txt paths:
+#   LarpMoreBetter: <LMB>\bin\mods\ALI TRAINER\vehicles.txt
+#                   or <LMB>\mods\ALI TRAINER\vehicles.txt if mods is in the root.
+#                   For Kerosene, replace ALI TRAINER with Kerosene.
+#   VODKA:          %LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt
+#                   or %LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt
+#
+# IMPORTANT: Spawn name & 64-bit hash vary per user/conversion and appear inside
+# Czft's success popup right after clicking "حوّل وركّب". Replace the values below if yours differ!
+# Template:
+# Coupes & Sedans|<your_spawn_name>|<your_64bit_hash>|name=Peugeot 405
+#
+# Example entry from one conversion:
 Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405

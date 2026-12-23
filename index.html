@@ -795,6 +795,32 @@
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
+
+    .quick-info-box {
+      margin-top: 16px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 15px 17px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quick-info-box strong { color: var(--text); }
+
+    .quick-paths-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .quick-tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -839,14 +865,14 @@
 
         <div class="badges-grid">
           <div class="badge-box">
-            <span class="badge-label" data-i18n="badgeSpawnName">🔑 نام اسپاون (Spawn Name)</span>
+            <span class="badge-label" data-i18n="badgeSpawnName">🔑 نام اسپاون — نمونه</span>
             <div class="badge-value-row">
               <span class="badge-value cyan">pegout</span>
               <button class="mini-copy" type="button" data-copy="pegout" data-i18n="copyShort">کپی</button>
             </div>
           </div>
           <div class="badge-box">
-            <span class="badge-label" data-i18n="badgeHash">🔢 هش مدل (Model Hash)</span>
+            <span class="badge-label" data-i18n="badgeHash">🔢 هش ۶۴ بیتی — نمونه</span>
             <div class="badge-value-row">
               <span class="badge-value emerald">0x6933BDCEB0D48ED1</span>
               <button class="mini-copy" type="button" data-copy="0x6933BDCEB0D48ED1" data-i18n="copyShort">کپی</button>
@@ -867,9 +893,34 @@
             </div>
           </div>
         </div>
+
+        <div class="quick-info-box">
+          <p data-i18n="heroHashNote">
+            ⚠️ <strong>نکته مهم:</strong> مقادیر <span class="path-chip">pegout</span> و <span class="path-chip">0x6933BDCEB0D48ED1</span> فقط <strong>نمونه یک تبدیل</strong> هستند! نام اسپاون و هش ۶۴ بیتی <strong>برای هر کاربر/تبدیل متفاوت است</strong> و دقیقاً در <strong>پنجره پیام موفقیت Czft</strong> بعد از کلیک روی <span class="ar-chip pink">حوّل وركّب</span> نمایش داده می‌شود.
+          </p>
+          <ul class="quick-paths-list">
+            <li data-i18n="heroPathLmb">📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\bin\mods\ALI TRAINER\vehicles.txt</span> (یا <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\mods\ALI TRAINER\vehicles.txt</span>)؛ برای Kerosene نام پوشه را جایگزین کنید.</li>
+            <li data-i18n="heroPathVodka">📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt</span> یا <span class="path-chip">%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt</span></li>
+          </ul>
+          <div class="quick-tpl-grid">
+            <div class="code-block-wrap" style="margin-top:0;">
+              <div class="code-block-header">
+                <span data-i18n="heroTplLabel">🧩 قالب کلی (مقادیر خودتان را جایگزین کنید)</span>
+                <button id="heroTplCopy" class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|&lt;نام_اسپاون_شما&gt;|&lt;کد_هش_شما&gt;|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+              </div>
+              <pre><code id="heroTplCode">Coupes &amp; Sedans|&lt;نام_اسپاون_شما&gt;|&lt;کد_هش_شما&gt;|name=Peugeot 405</code></pre>
+            </div>
+            <div class="code-block-wrap" style="margin-top:0;">
+              <div class="code-block-header">
+                <span data-i18n="heroExLabel">📌 نمونه (Example)</span>
+                <button class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+              </div>
+              <pre><code>Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
 
     <!-- Direct Download Cards -->
     <section id="download">
@@ -1503,8 +1554,8 @@
           heroBadge: "⚠️ راهنمای غیررسمی فارسی جامعه کاربران • دانلودها در GitHub Releases",
           heroTitle: "تبدیل و نصب پژو ۴۰۵ (GTA V) در پورت PC بازی GTA VI",
           heroSubtitle: "آموزش کامل و تصویری ویژه فارسی‌زبانان: دقیقاً یاد بگیرید هر دکمه و منوی عربی برنامه Czft v1.7.0 چه معنایی دارد، چطور داشبورد و شاسی اضافه را حذف کنید و چطور پژو ۴۰۵ را روی VODKA / LarpMoreBetter با Kerosene اسپاون کنید.",
-          badgeSpawnName: "🔑 نام اسپاون (Spawn Name)",
-          badgeHash: "🔢 هش مدل (Model Hash)",
+          badgeSpawnName: "🔑 نام اسپاون — نمونه",
+          badgeHash: "🔢 هش ۶۴ بیتی — نمونه",
           badgeBestDonor: "⭐ بهترین Donor تست‌شده",
           badgeAltDonor: "⚡ جایگزین AWD / پرسرعت",
           copyShort: "کپی",
@@ -1657,6 +1708,11 @@
           acS5: '<strong>ثبت در <span class="path-chip">vehicles.txt</span> و اسپاون:</strong> نام اسپاون و هش ۶۴ بیتی را در <span class="path-chip">vehicles.txt</span> اضافه کنید یا از <strong>Spawner &gt; Spawn by Hash</strong> اسپاون کنید.',
           acWarnTitle: "یادآوری ایمنی سیو بازی",
           acWarnDesc: 'پیش از حذف هر خودروی Add-on از <span class="ar-chip">سياراتي المركّبة</span>، حتماً آن را داخل بازی بفروشید و یک‌بار Save کنید تا هنگام لود سیو با صفحه سیاه مواجه نشوید.',
+          heroHashNote: '⚠️ <strong>نکته مهم:</strong> مقادیر <span class="path-chip">pegout</span> و <span class="path-chip">0x6933BDCEB0D48ED1</span> فقط <strong>نمونه یک تبدیل</strong> هستند! نام اسپاون و هش ۶۴ بیتی <strong>برای هر کاربر/تبدیل متفاوت است</strong> و دقیقاً در <strong>پنجره پیام موفقیت Czft</strong> بعد از کلیک روی <span class="ar-chip pink">حوّل وركّب</span> نمایش داده می‌شود.',
+          heroPathLmb: '📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> (or <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>). For Kerosene, replace <span class="path-chip">ALI TRAINER</span> with <span class="path-chip">Kerosene</span>.',
+          heroPathVodka: '📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          heroTplLabel: "🧩 قالب کلی (مقادیر خودتان را جایگزین کنید)",
+          heroExLabel: "📌 نمونه (Example)",
           footerCopy: "تحت مجوز MIT برای قالب HTML و مستندات."
         },
         en: {
@@ -1671,8 +1727,8 @@
           heroBadge: "⚠️ Unofficial Community Guide • Downloads on GitHub Releases",
           heroTitle: "Convert & Install a Peugeot 405 (GTA V) Mod in GTA VI PC-Port",
           heroSubtitle: "Bilingual visual guide (Persian-first) showing every Arabic button in Czft v1.7.0, how to hide overlapping chassis/dashboard parts, and how to spawn the Peugeot 405 on VODKA / LarpMoreBetter with Kerosene.",
-          badgeSpawnName: "🔑 Spawn Name",
-          badgeHash: "🔢 Model Hash",
+          badgeSpawnName: "🔑 Spawn Name (Example)",
+          badgeHash: "🔢 64-bit Hash (Example)",
           badgeBestDonor: "⭐ Best Tested Donor",
           badgeAltDonor: "⚡ AWD / Fast Alternative",
           copyShort: "Copy",
@@ -1800,6 +1856,11 @@
           acS5: '<strong>Add to <span class="path-chip">vehicles.txt</span> &amp; spawn:</strong> Paste the spawn name &amp; 64-bit hash into <span class="path-chip">vehicles.txt</span> or use <strong>Spawner &gt; Spawn by Hash</strong>.',
           acWarnTitle: "Save-Game Safety Reminder",
           acWarnDesc: 'Before removing any add-on car from <span class="ar-chip">سياراتي المركّبة</span>, always sell the car in-game and save first to prevent black-screen save loads.',
+          heroHashNote: '⚠️ <strong>Important:</strong> <span class="path-chip">pegout</span> and <span class="path-chip">0x6933BDCEB0D48ED1</span> are <strong>example values from one conversion</strong>! Your spawn name &amp; 64-bit hash are <strong>different for each user/conversion</strong> and appear inside Czft\'s <strong>success popup</strong> right after clicking <span class="ar-chip pink">حوّل وركّب</span>.',
+          heroPathLmb: '📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> (or <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>). For Kerosene, replace <span class="path-chip">ALI TRAINER</span> with <span class="path-chip">Kerosene</span>.',
+          heroPathVodka: '📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          heroTplLabel: "🧩 Template (replace with your popup values)",
+          heroExLabel: "📌 Example entry",
           footerCopy: "MIT Licensed documentation and HTML template."
         }
       };
@@ -1820,6 +1881,15 @@
           const k = el.getAttribute("data-i18n");
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
+        const tplCode = document.getElementById("heroTplCode");
+        const tplCopy = document.getElementById("heroTplCopy");
+        if (tplCode && tplCopy) {
+          const val = lang === "fa"
+            ? "Coupes & Sedans|<نام_اسپاون_شما>|<کد_هش_شما>|name=Peugeot 405"
+            : "Coupes & Sedans|<your_spawn_name>|<your_64bit_hash>|name=Peugeot 405";
+          tplCode.textContent = val;
+          tplCopy.setAttribute("data-copy", val);
+        }
       }
 
       langToggle.addEventListener("click", () => setLang(currentLang === "fa" ? "en" : "fa"));

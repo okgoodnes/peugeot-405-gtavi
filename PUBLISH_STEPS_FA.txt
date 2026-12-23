@@ -4,19 +4,19 @@
 - فایل سایت: `index.html`
 - مستندات: `README.md` و `PUBLISH_STEPS_FA.txt`
 - تصاویر: `assets/`
-- فایل خط آماده خودرو: `vehicles_entry.txt`
+- فایل راهنمای ورودی خودرو: `vehicles_entry.txt`
 - نشانی سایت: https://okgoodnes.github.io/peugeot-405-gtavi/
 
 ## انتشار تغییرات سایت
 
-1. فایل‌های منبع (`index.html`، `README.md`، `PUBLISH_STEPS_FA.txt` و تصاویر `assets/`) را در شاخه `main` به‌روزرسانی کنید.
+1. فایل‌های منبع (`index.html`، `README.md`، `PUBLISH_STEPS_FA.txt`، `vehicles_entry.txt` و تصاویر `assets/`) را در شاخه `main` به‌روزرسانی کنید.
 2. در مخزن، به **Settings → Pages** بروید.
 3. در بخش **Build and deployment**، گزینه **Deploy from a branch**، شاخه `main` و پوشه `/(root)` را انتخاب و ذخیره کنید.
 4. پس از پایان انتشار، سایت را در نشانی بالا بررسی کنید.
 
 ## فایل‌های دانلود
 
-فایل‌های اجرایی و بسته‌های بازی را در پوشه سورس یا مسیر `downloads/` این مخزن قرار ندهید. لینک‌های صفحه به دارایی‌های موجود در [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases) اشاره می‌کنند؛ برای تغییر یا انتشار این دارایی‌ها، مجوز توزیع آن‌ها را بررسی و از بخش Releases استفاده کنید.
+فایل‌های اجرایی و بسته‌های بازی را در فایل‌های منبع یا پوشه `downloads/` این مخزن قرار ندهید. لینک‌های صفحه به دارایی‌های موجود در [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases) اشاره می‌کنند؛ پیش از انتشار یا تغییر این دارایی‌ها، مجوز توزیع آن‌ها را بررسی کنید.
 
 هش‌های SHA-256 فعلی:
 - `V2VI_CarPorter.exe`: `8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90`
