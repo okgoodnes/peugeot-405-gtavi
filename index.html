@@ -759,6 +759,68 @@
     }
 
     .dl-card.stacked .dl-btn { width: 100%; }
+
+    .mini-steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .mini-step strong { color: var(--text); }
+
+    .mini-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: var(--cyan-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .quick-info-box {
+      margin-top: 16px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 15px 17px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quick-info-box strong { color: var(--text); }
+
+    .quick-paths-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .quick-tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -773,6 +835,8 @@
           <a href="#czft-guide" data-i18n="navCzft">راهنمای منوی عربی</a>
           <a href="#gallery" data-i18n="navGallery">گالری مراحل</a>
           <a href="#donors" data-i18n="navDonors">مقایسه خودروها</a>
+          <a href="#manual-install" data-i18n="navManual">نصب دستی</a>
+          <a href="#any-car" data-i18n="navAnyCar">پورت همه ماشین‌ها</a>
           <a href="#troubleshooting" data-i18n="navFaq">عیب‌یابی</a>
         </nav>
         <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
@@ -796,19 +860,19 @@
           <span class="info-pill cyan">Czft v1.7.0</span>
           <span class="info-pill emerald">VODKA / LarpMoreBetter</span>
           <span class="info-pill pink">s21carloader + carloader.dll</span>
-          <span class="info-pill purple">Kerosene / ALI TRAINER</span>
+          <span class="info-pill purple">Kerosene Trainer</span>
         </div>
 
         <div class="badges-grid">
           <div class="badge-box">
-            <span class="badge-label" data-i18n="badgeSpawnName">🔑 نام اسپاون (Spawn Name)</span>
+            <span class="badge-label" data-i18n="badgeSpawnName">🔑 نام اسپاون — نمونه</span>
             <div class="badge-value-row">
               <span class="badge-value cyan">pegout</span>
               <button class="mini-copy" type="button" data-copy="pegout" data-i18n="copyShort">کپی</button>
             </div>
           </div>
           <div class="badge-box">
-            <span class="badge-label" data-i18n="badgeHash">🔢 هش مدل (Model Hash)</span>
+            <span class="badge-label" data-i18n="badgeHash">🔢 هش ۶۴ بیتی — نمونه</span>
             <div class="badge-value-row">
               <span class="badge-value emerald">0x6933BDCEB0D48ED1</span>
               <button class="mini-copy" type="button" data-copy="0x6933BDCEB0D48ED1" data-i18n="copyShort">کپی</button>
@@ -829,9 +893,34 @@
             </div>
           </div>
         </div>
+
+        <div class="quick-info-box">
+          <p data-i18n="heroHashNote">
+            ⚠️ <strong>نکته مهم:</strong> مقادیر <span class="path-chip">pegout</span> و <span class="path-chip">0x6933BDCEB0D48ED1</span> فقط <strong>نمونه یک تبدیل</strong> هستند! نام اسپاون و هش ۶۴ بیتی <strong>برای هر کاربر/تبدیل متفاوت است</strong> و دقیقاً در <strong>پنجره پیام موفقیت Czft</strong> بعد از کلیک روی <span class="ar-chip pink">حوّل وركّب</span> نمایش داده می‌شود.
+          </p>
+          <ul class="quick-paths-list">
+            <li data-i18n="heroPathLmb">📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\bin\mods\ALI TRAINER\vehicles.txt</span> (یا <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\mods\ALI TRAINER\vehicles.txt</span>)؛ برای Kerosene نام پوشه را جایگزین کنید.</li>
+            <li data-i18n="heroPathVodka">📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt</span> یا <span class="path-chip">%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt</span></li>
+          </ul>
+          <div class="quick-tpl-grid">
+            <div class="code-block-wrap" style="margin-top:0;">
+              <div class="code-block-header">
+                <span data-i18n="heroTplLabel">🧩 قالب کلی (مقادیر خودتان را جایگزین کنید)</span>
+                <button id="heroTplCopy" class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|&lt;نام_اسپاون_شما&gt;|&lt;کد_هش_شما&gt;|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+              </div>
+              <pre><code id="heroTplCode">Coupes &amp; Sedans|&lt;نام_اسپاون_شما&gt;|&lt;کد_هش_شما&gt;|name=Peugeot 405</code></pre>
+            </div>
+            <div class="code-block-wrap" style="margin-top:0;">
+              <div class="code-block-header">
+                <span data-i18n="heroExLabel">📌 نمونه (Example)</span>
+                <button class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+              </div>
+              <pre><code>Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
 
     <!-- Direct Download Cards -->
     <section id="download">
@@ -856,7 +945,7 @@
         <div class="dl-card stacked carporter">
           <div class="dl-info">
             <h2 data-i18n="cpTitle">🧰 دانلود V2VI CarPorter v2.2 (همه‌کاره)</h2>
-            <p data-i18n="cpDesc">نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft.</p>
+            <p data-i18n="cpDesc">نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft. حجم زیر ۲۵ مگابایت — قابل آپلود مستقیم در مرورگر GitHub!</p>
             <div class="dl-meta-row">
               <span class="info-pill cyan">6.10 MiB (6.40 MB)</span>
               <span class="info-pill purple">6,398,464 bytes</span>
@@ -871,9 +960,6 @@
           <a class="dl-btn cyan" href="https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/V2VI_CarPorter.exe" data-i18n="cpButton">⬇️ دانلود V2VI_CarPorter.exe</a>
         </div>
       </div>
-      <p class="section-head">
-        <a class="dl-btn" href="https://github.com/okgoodnes/peugeot-405-gtavi/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseButton">📦 مشاهده همه نسخه‌ها / View all releases</a>
-      </p>
     </section>
 
     <!-- Front-and-center Persian guide for Arabic Czft UI -->
@@ -1161,7 +1247,7 @@
               <tr>
                 <td><strong>Kerosene</strong></td>
                 <td><span class="status-badge best" data-i18n="stReq3">🎮 ترینر اسپاون</span></td>
-                <td data-i18n="nKer">اسپاون با هش یا نام (یا ALI TRAINER)</td>
+                <td data-i18n="nKer">اسپاون با هش یا نام (Kerosene Trainer)</td>
                 <td><a href="https://github.com/ACDevkit/Kerosene" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></td>
               </tr>
             </tbody>
@@ -1247,6 +1333,131 @@
       </div>
     </section>
 
+
+    <!-- Exact vehicles.txt Paths -->
+    <section id="vehicles-paths">
+      <div class="section-head">
+        <h2 data-i18n="vpTitle">📂 مسیر دقیق فایل vehicles.txt</h2>
+        <span class="section-pill emerald" data-i18n="vpPill">پشتیبان خودکار .bak در V2VI CarPorter</span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="vpThLauncher">لانچر</th>
+                <th data-i18n="vpThPath">مسیر دقیق فایل vehicles.txt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LarpMoreBetter</strong></td>
+                <td data-i18n="vpLmb"><span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\bin\mods\ALI TRAINER\vehicles.txt</span> یا <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\mods\ALI TRAINER\vehicles.txt</span>؛ برای Kerosene، نام پوشه را جایگزین کنید.</td>
+              </tr>
+              <tr>
+                <td><strong>VODKA</strong></td>
+                <td data-i18n="vpVodka"><span class="path-chip">%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt</span> یا <span class="path-chip">%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;color:var(--text-muted);font-size:0.91rem;" data-i18n="vpNote">
+          برنامه <span class="path-chip">V2VI_CarPorter.exe</span> می‌تواند فایل <span class="path-chip">vehicles.txt</span> را به‌صورت خودکار پیدا کرده و با ساخت نسخه پشتیبان (<span class="path-chip">.bak</span>) خط جدید را به انتهای آن اضافه کند.
+        </p>
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span data-i18n="vpP405Header">🚗 خط آماده برای پژو ۴۰۵</span>
+            <button class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+          </div>
+          <pre><code>Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405</code></pre>
+        </div>
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span data-i18n="vpTplHeader">🧩 قالب کلی برای هر خودروی دیگر</span>
+            <button class="copy-btn" type="button" data-copy="&lt;Category&gt;|&lt;spawn_name&gt;|&lt;0x64bit_hash&gt;|name=&lt;Display Name&gt;" data-i18n="copyLine">کپی خط</button>
+          </div>
+          <pre><code>&lt;Category&gt;|&lt;spawn_name&gt;|&lt;0x64bit_hash&gt;|name=&lt;Display Name&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual Prerequisite Installation -->
+    <section id="manual-install">
+      <div class="section-head">
+        <h2 data-i18n="miTitle">🔧 نصب دستی پیش‌نیازها و لینک‌های رسمی</h2>
+        <span class="section-pill" data-i18n="miPill">فقط لینک‌های تأییدشده GitHub</span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="miThTool">ابزار</th>
+                <th data-i18n="miThLink">لینک تأییدشده</th>
+                <th data-i18n="miThSteps">دستور نصب دستی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>s21carloader (v1.3+)</strong></td>
+                <td><a href="https://github.com/Parricidium/s21carloader/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></td>
+                <td data-i18n="miS21">فایل <span class="path-chip">s21carloader.dll</span> را در <span class="path-chip">&lt;Launcher&gt;\mods\</span> استخراج کنید و فایل <span class="path-chip">&lt;Launcher&gt;\mods\s21carloader\s21carloader.ini</span> را با خط <span class="path-chip">game=&lt;GTA_VI_Game_Folder&gt;</span> (پوشه حاوی <span class="path-chip">levels.rpf</span>) بسازید.</td>
+              </tr>
+              <tr>
+                <td><strong>Czft &amp; carloader.dll</strong></td>
+                <td><a href="https://github.com/Lqpv/Czft/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></td>
+                <td data-i18n="miCzft">Czft را هرجای سیستم استخراج کنید؛ فایل <span class="path-chip">carloader.dll</span> را داخل <span class="path-chip">&lt;Launcher&gt;\mods\</span> (و در LarpMoreBetter اگر پوشه <span class="path-chip">bin\</span> وجود دارد داخل <span class="path-chip">&lt;Launcher&gt;\bin\mods\</span>) کپی کنید.</td>
+              </tr>
+              <tr>
+                <td><strong>Kerosene Trainer</strong></td>
+                <td><a href="https://github.com/ACDevkit/Kerosene" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></td>
+                <td data-i18n="miKer">فایل <span class="path-chip">Kerosene-...-larp.zip</span> را برای LarpMoreBetter / VODKA / CNF-Larp (یا <span class="path-chip">-victory-darner.zip</span> برای VIctory / Darner) دانلود کرده، <span class="path-chip">install.bat</span> را اجرا کنید. داخل بازی با <span class="path-chip">F4</span> یا <span class="path-chip">RB + D-pad Left</span> باز می‌شود. <strong>فقط یک نسخه از <span class="path-chip">ViceHook.dll</span> نگه دارید!</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Guide for Porting ANY GTA V Car -->
+    <section id="any-car">
+      <div class="section-head">
+        <h2 data-i18n="acTitle">🌍 راهنمای کلی پورت همه ماشین‌های GTA V به GTA VI</h2>
+        <span class="section-pill pink" data-i18n="acPill">۵ گام سریع</span>
+      </div>
+      <div class="card">
+        <div class="mini-steps">
+          <div class="mini-step">
+            <div class="mini-step-num">1</div>
+            <div data-i18n="acS1"><strong>وارد کردن مدل در <span class="ar-chip">1. الموتر</span>:</strong> فایل <span class="path-chip">dlc.rpf</span>، <span class="path-chip">.yft</span>، <span class="path-chip">.obj</span> یا <span class="path-chip">.glb</span> هر خودرویی را که دارید در Czft بکشید.</div>
+          </div>
+          <div class="mini-step">
+            <div class="mini-step-num">2</div>
+            <div data-i18n="acS2"><strong>انتخاب Donor سبز در <span class="ar-chip">2. سيارة اللعبة</span>:</strong> نزدیک‌ترین ماشین پایه با نقطه سبز را از نظر اندازه و کلاس انتخاب کنید.</div>
+          </div>
+          <div class="mini-step">
+            <div class="mini-step-num">3</div>
+            <div data-i18n="acS3"><strong>مخفی‌سازی قطعات اضافه در <span class="ar-chip pink">6. قطع سيارة اللعبة</span>:</strong> <span class="ar-chip pink">الشاصي</span>، <span class="ar-chip pink">الداخلية</span> و <span class="ar-chip pink">الشكمان</span> هم‌پوشان را حذف کنید و با <span class="ar-chip">الموتر على السيارة</span> هم‌ترازی را بررسی نمایید.</div>
+          </div>
+          <div class="mini-step">
+            <div class="mini-step-num">4</div>
+            <div data-i18n="acS4"><strong>فعال‌سازی Add-on و تبدیل:</strong> هر دو کلید <span class="ar-chip green">ركّبها في اللعبة</span> و <span class="ar-chip green">سيارة جديدة</span> را روشن کنید و <span class="ar-chip pink">حوّل وركّب</span> را بزنید.</div>
+          </div>
+          <div class="mini-step">
+            <div class="mini-step-num">5</div>
+            <div data-i18n="acS5"><strong>ثبت در <span class="path-chip">vehicles.txt</span> و اسپاون:</strong> نام اسپاون و هش ۶۴ بیتی را در <span class="path-chip">vehicles.txt</span> اضافه کنید یا از <strong>Spawner &gt; Spawn by Hash</strong> اسپاون کنید.</div>
+          </div>
+        </div>
+        <div class="warning-callout">
+          <div class="warning-icon" aria-hidden="true">🛑</div>
+          <div>
+            <h3 data-i18n="acWarnTitle">یادآوری ایمنی سیو بازی</h3>
+            <p data-i18n="acWarnDesc">پیش از حذف هر خودروی Add-on از <span class="ar-chip">سياراتي المركّبة</span>، حتماً آن را داخل بازی بفروشید و یک‌بار Save کنید تا هنگام لود سیو با صفحه سیاه مواجه نشوید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Troubleshooting Matrix -->
     <section id="troubleshooting">
       <div class="section-head">
@@ -1314,7 +1525,7 @@
       <div class="disclaimer-box">
         <strong data-i18n="disclaimerTitle">⚠️ سلب مسئولیت غیررسمی:</strong>
         <span data-i18n="disclaimerText">
-          این صفحه صرفاً یک مستندسازی آموزشی و غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. هیچ فایل دارای کپی‌رایت، فایل بازی، dlc.rpf، مدل .yft/.ytd، فایل .dll یا فایل اجرایی شخص ثالث در این مخزن میزبانی یا توزیع نمی‌شود.
+          این صفحه صرفاً یک مستندسازی آموزشی و غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل‌های اجرایی و بسته‌های بازی در فایل‌های منبع این مخزن قرار ندارند؛ لینک دانلودها به دارایی‌های GitHub Releases اشاره می‌کنند.
         </span>
       </div>
       <div class="footer-links">
@@ -1340,11 +1551,11 @@
           navGallery: "گالری مراحل",
           navDonors: "مقایسه خودروها",
           navFaq: "عیب‌یابی",
-          heroBadge: "⚠️ راهنمای غیررسمی فارسی جامعه کاربران • همراه فایل dlc.rpf کاربر",
+          heroBadge: "⚠️ راهنمای غیررسمی فارسی جامعه کاربران • دانلودها در GitHub Releases",
           heroTitle: "تبدیل و نصب پژو ۴۰۵ (GTA V) در پورت PC بازی GTA VI",
           heroSubtitle: "آموزش کامل و تصویری ویژه فارسی‌زبانان: دقیقاً یاد بگیرید هر دکمه و منوی عربی برنامه Czft v1.7.0 چه معنایی دارد، چطور داشبورد و شاسی اضافه را حذف کنید و چطور پژو ۴۰۵ را روی VODKA / LarpMoreBetter با Kerosene اسپاون کنید.",
-          badgeSpawnName: "🔑 نام اسپاون (Spawn Name)",
-          badgeHash: "🔢 هش مدل (Model Hash)",
+          badgeSpawnName: "🔑 نام اسپاون — نمونه",
+          badgeHash: "🔢 هش ۶۴ بیتی — نمونه",
           badgeBestDonor: "⭐ بهترین Donor تست‌شده",
           badgeAltDonor: "⚡ جایگزین AWD / پرسرعت",
           copyShort: "کپی",
@@ -1438,7 +1649,7 @@
           nDar: 'پوشه اصلی حاوی <span class="path-chip">levels.rpf</span> را در Czft بدهید',
           nCzft: "تبدیل Add-on با رابط عربی",
           nS21: "بارگذاری خودروهای جدید داخل بازی",
-          nKer: "اسپاون با هش یا نام (یا ALI TRAINER)",
+          nKer: "اسپاون با هش یا نام (Kerosene Trainer)",
           donorTitle: "🚘 جدول مقایسه خودروهای پایه (Donor Vehicles)",
           thClass: "سبک / کلاس",
           thFit: "امتیاز سازگاری",
@@ -1461,15 +1672,47 @@
           i5: 'تکرار <span class="path-chip">ViceHook.dll</span>', c5: "کرش یا لود نشدن ترینر", f5: 'فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> در محیط بازی نگه دارید.',
           i6: "صفحه سیاه هنگام لود سیو", c6: "حذف مود قبل از فروش ماشین", f6: 'قبل از حذف از <span class="ar-chip">سياراتي المركّبة</span>، ماشین را داخل بازی بفروشید و Save بگیرید.',
           disclaimerTitle: "⚠️ سلب مسئولیت غیررسمی:",
-          disclaimerText: "این صفحه صرفاً یک مستندسازی غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل dlc.rpf از طریق GitHub Releases و توسط کاربر ارائه شده است؛ هیچ فایل اصلی بازی یا فایل .dll شخص ثالث در این مخزن قرار ندارد.",
+          disclaimerText: "این صفحه صرفاً یک مستندسازی غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل‌های اجرایی و بسته‌های بازی در فایل‌های منبع این مخزن قرار ندارند؛ لینک دانلودها به دارایی‌های GitHub Releases اشاره می‌کنند.",
           dlTitle: "⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)",
           dlDesc: 'فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.',
           dlButton: "⬇️ دانلود dlc.rpf",
           cpTitle: "🧰 دانلود V2VI CarPorter v2.2 (همه‌کاره)",
-          cpDesc: 'نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft.',
+          cpDesc: 'نصب‌کننده خودکار پیش‌نیازها (<span class="path-chip">s21carloader</span>، <span class="path-chip">Czft</span> و <span class="path-chip">Kerosene</span>) به‌همراه راهنمای فارسی محیط عربی Czft؛ دریافت از GitHub Releases.',
           cpUploadPill: "✅ زیر 25MB",
           cpButton: "⬇️ دانلود V2VI_CarPorter.exe",
-          releaseButton: "📦 مشاهده همه نسخه‌ها / View all releases",
+          navManual: "نصب دستی",
+          navAnyCar: "پورت همه ماشین‌ها",
+          vpTitle: "📂 مسیر دقیق فایل vehicles.txt",
+          vpPill: "پشتیبان خودکار .bak در V2VI CarPorter",
+          vpThLauncher: "لانچر",
+          vpThPath: "مسیر دقیق فایل vehicles.txt",
+          vpLmb: 'برای ALI TRAINER: <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> یا <span class="path-chip">&lt;پوشه LarpMoreBetter&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>. برای Kerosene، نام پوشه را با <span class="path-chip">Kerosene</span> جایگزین کنید.',
+          vpVodka: '<span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> یا <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          vpNote: 'برنامه <span class="path-chip">V2VI_CarPorter.exe</span> می‌تواند فایل <span class="path-chip">vehicles.txt</span> را به‌صورت خودکار پیدا کرده و با ساخت نسخه پشتیبان (<span class="path-chip">.bak</span>) خط جدید را به انتهای آن اضافه کند.',
+          vpP405Header: "🚗 خط آماده برای پژو ۴۰۵",
+          vpTplHeader: "🧩 قالب کلی برای هر خودروی دیگر",
+          miTitle: "🔧 نصب دستی پیش‌نیازها و لینک‌های رسمی",
+          miPill: "فقط لینک‌های تأییدشده GitHub",
+          miThTool: "ابزار",
+          miThLink: "لینک تأییدشده",
+          miThSteps: "دستور نصب دستی",
+          miS21: 'فایل <span class="path-chip">s21carloader.dll</span> را در <span class="path-chip">&lt;Launcher&gt;\\mods\\</span> استخراج کنید و فایل <span class="path-chip">&lt;Launcher&gt;\\mods\\s21carloader\\s21carloader.ini</span> را با خط <span class="path-chip">game=&lt;GTA_VI_Game_Folder&gt;</span> (پوشه حاوی <span class="path-chip">levels.rpf</span>) بسازید.',
+          miCzft: 'Czft را هرجای سیستم استخراج کنید؛ فایل <span class="path-chip">carloader.dll</span> را داخل <span class="path-chip">&lt;Launcher&gt;\\mods\\</span> (و در LarpMoreBetter اگر پوشه <span class="path-chip">bin\\</span> وجود دارد داخل <span class="path-chip">&lt;Launcher&gt;\\bin\\mods\\</span>) کپی کنید.',
+          miKer: 'فایل <span class="path-chip">Kerosene-...-larp.zip</span> را برای LarpMoreBetter / VODKA / CNF-Larp (یا <span class="path-chip">-victory-darner.zip</span> برای VIctory / Darner) دانلود کرده، <span class="path-chip">install.bat</span> را اجرا کنید. داخل بازی با <span class="path-chip">F4</span> یا <span class="path-chip">RB + D-pad Left</span> باز می‌شود. <strong>فقط یک نسخه از <span class="path-chip">ViceHook.dll</span> نگه دارید!</strong>',
+          acTitle: "🌍 راهنمای کلی پورت همه ماشین‌های GTA V به GTA VI",
+          acPill: "۵ گام سریع",
+          acS1: '<strong>وارد کردن مدل در <span class="ar-chip">1. الموتر</span>:</strong> فایل <span class="path-chip">dlc.rpf</span>، <span class="path-chip">.yft</span>، <span class="path-chip">.obj</span> یا <span class="path-chip">.glb</span> هر خودرویی را که دارید در Czft بکشید.',
+          acS2: '<strong>انتخاب Donor سبز در <span class="ar-chip">2. سيارة اللعبة</span>:</strong> نزدیک‌ترین ماشین پایه با نقطه سبز را از نظر اندازه و کلاس انتخاب کنید.',
+          acS3: '<strong>مخفی‌سازی قطعات اضافه در <span class="ar-chip pink">6. قطع سيارة اللعبة</span>:</strong> <span class="ar-chip pink">الشاصي</span>، <span class="ar-chip pink">الداخلية</span> و <span class="ar-chip pink">الشكمان</span> هم‌پوشان را حذف کنید و با <span class="ar-chip">الموتر على السيارة</span> هم‌ترازی را بررسی نمایید.',
+          acS4: '<strong>فعال‌سازی Add-on و تبدیل:</strong> هر دو کلید <span class="ar-chip green">ركّبها في اللعبة</span> و <span class="ar-chip green">سيارة جديدة</span> را روشن کنید و <span class="ar-chip pink">حوّل وركّب</span> را بزنید.',
+          acS5: '<strong>ثبت در <span class="path-chip">vehicles.txt</span> و اسپاون:</strong> نام اسپاون و هش ۶۴ بیتی را در <span class="path-chip">vehicles.txt</span> اضافه کنید یا از <strong>Spawner &gt; Spawn by Hash</strong> اسپاون کنید.',
+          acWarnTitle: "یادآوری ایمنی سیو بازی",
+          acWarnDesc: 'پیش از حذف هر خودروی Add-on از <span class="ar-chip">سياراتي المركّبة</span>، حتماً آن را داخل بازی بفروشید و یک‌بار Save کنید تا هنگام لود سیو با صفحه سیاه مواجه نشوید.',
+          heroHashNote: '⚠️ <strong>نکته مهم:</strong> مقادیر <span class="path-chip">pegout</span> و <span class="path-chip">0x6933BDCEB0D48ED1</span> فقط <strong>نمونه یک تبدیل</strong> هستند! نام اسپاون و هش ۶۴ بیتی <strong>برای هر کاربر/تبدیل متفاوت است</strong> و دقیقاً در <strong>پنجره پیام موفقیت Czft</strong> بعد از کلیک روی <span class="ar-chip pink">حوّل وركّب</span> نمایش داده می‌شود.',
+          heroPathLmb: '📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> (or <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>). For Kerosene, replace <span class="path-chip">ALI TRAINER</span> with <span class="path-chip">Kerosene</span>.',
+          heroPathVodka: '📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          heroTplLabel: "🧩 قالب کلی (مقادیر خودتان را جایگزین کنید)",
+          heroExLabel: "📌 نمونه (Example)",
           footerCopy: "تحت مجوز MIT برای قالب HTML و مستندات."
         },
         en: {
@@ -1481,11 +1724,11 @@
           navGallery: "Gallery",
           navDonors: "Donors",
           navFaq: "Troubleshooting",
-          heroBadge: "⚠️ Unofficial Community Guide • Includes User-Provided dlc.rpf",
+          heroBadge: "⚠️ Unofficial Community Guide • Downloads on GitHub Releases",
           heroTitle: "Convert & Install a Peugeot 405 (GTA V) Mod in GTA VI PC-Port",
           heroSubtitle: "Bilingual visual guide (Persian-first) showing every Arabic button in Czft v1.7.0, how to hide overlapping chassis/dashboard parts, and how to spawn the Peugeot 405 on VODKA / LarpMoreBetter with Kerosene.",
-          badgeSpawnName: "🔑 Spawn Name",
-          badgeHash: "🔢 Model Hash",
+          badgeSpawnName: "🔑 Spawn Name (Example)",
+          badgeHash: "🔢 64-bit Hash (Example)",
           badgeBestDonor: "⭐ Best Tested Donor",
           badgeAltDonor: "⚡ AWD / Fast Alternative",
           copyShort: "Copy",
@@ -1556,7 +1799,7 @@
           nDar: 'Point Czft to the folder containing <span class="path-chip">levels.rpf</span>',
           nCzft: "Add-on converter with Arabic UI",
           nS21: "Loads add-on vehicles into the game",
-          nKer: "Spawn by hash/name (or ALI TRAINER)",
+          nKer: "Spawn by hash/name (Kerosene Trainer)",
           donorTitle: "🚘 Donor Vehicle Comparison Table",
           thClass: "Class / Feel", thFit: "Fit", thDonorNote: "Notes",
           dGretaC: "Compact Sedan", dBest: "⭐ Best", dGretaN: "Cleanest real-world fit with minimal overlap",
@@ -1577,15 +1820,47 @@
           i5: 'Duplicate <span class="path-chip">ViceHook.dll</span>', c5: "Hook conflict / crash", f5: 'Keep <strong>only one</strong> copy of <span class="path-chip">ViceHook.dll</span>.',
           i6: "Black-screen save load", c6: "Removed car while owned", f6: 'Always sell in-game and save before deleting from <span class="ar-chip">سياراتي المركّبة</span>.',
           disclaimerTitle: "⚠️ Unofficial Community Disclaimer:",
-          disclaimerText: "This page is an unofficial community guide and is not affiliated with Rockstar Games. The user-provided dlc.rpf is available from GitHub Releases; no base game assets or third-party .dll executables are included in this repository.",
+          disclaimerText: "This page is an unofficial community guide and is not affiliated with Rockstar Games. Executables and game packages are not included in the source files; download links point to GitHub Releases assets.",
           dlTitle: "⬇️ Download Peugeot 405 Mod (dlc.rpf)",
           dlDesc: 'User-provided dlc.rpf ready for step <span class="ar-chip">1. الموتر</span> in Czft. Note: over 25 MB, so publish via GitHub Releases or Git CLI rather than browser upload.',
           dlButton: "⬇️ Download dlc.rpf",
           cpTitle: "🧰 Download V2VI CarPorter v2.2 (All-in-One)",
-          cpDesc: 'Auto-prepares <span class="path-chip">s21carloader</span>, <span class="path-chip">Czft</span>, and <span class="path-chip">Kerosene</span> with the built-in Arabic→Persian Czft guide.',
+          cpDesc: 'Auto-prepares <span class="path-chip">s21carloader</span>, <span class="path-chip">Czft</span>, and <span class="path-chip">Kerosene</span> with the built-in Arabic→Persian Czft guide; download it from GitHub Releases.',
           cpUploadPill: "✅ Under 25MB",
           cpButton: "⬇️ Download V2VI_CarPorter.exe",
-          releaseButton: "📦 View all releases / همه نسخه‌ها",
+          navManual: "Manual Setup",
+          navAnyCar: "Port Any Car",
+          vpTitle: "📂 Exact vehicles.txt File Paths",
+          vpPill: "Auto .bak backup in V2VI CarPorter",
+          vpThLauncher: "Launcher",
+          vpThPath: "Exact vehicles.txt Path",
+          vpLmb: 'For ALI TRAINER: <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>. For Kerosene, replace the folder name with <span class="path-chip">Kerosene</span>.',
+          vpVodka: '<span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          vpNote: '<span class="path-chip">V2VI_CarPorter.exe</span> can also locate <span class="path-chip">vehicles.txt</span> automatically and append entries safely with an automatic <span class="path-chip">.bak</span> backup.',
+          vpP405Header: "🚗 Peugeot 405 Ready Entry",
+          vpTplHeader: "🧩 General Template for Any Other Car",
+          miTitle: "🔧 Manual Prerequisite Installation & Verified Links",
+          miPill: "Verified GitHub links only",
+          miThTool: "Tool",
+          miThLink: "Verified Link",
+          miThSteps: "Manual Install Instructions",
+          miS21: 'Extract <span class="path-chip">s21carloader.dll</span> into <span class="path-chip">&lt;Launcher&gt;\\mods\\</span> and create <span class="path-chip">&lt;Launcher&gt;\\mods\\s21carloader\\s21carloader.ini</span> with <span class="path-chip">game=&lt;GTA_VI_Game_Folder&gt;</span> (folder containing <span class="path-chip">levels.rpf</span>).',
+          miCzft: 'Extract Czft anywhere on your PC; copy <span class="path-chip">carloader.dll</span> into <span class="path-chip">&lt;Launcher&gt;\\mods\\</span> (and <span class="path-chip">&lt;Launcher&gt;\\bin\\mods\\</span> on LarpMoreBetter if <span class="path-chip">bin\\</span> exists).',
+          miKer: 'Download <span class="path-chip">Kerosene-...-larp.zip</span> for LarpMoreBetter / VODKA / CNF-Larp (or <span class="path-chip">-victory-darner.zip</span> for VIctory / Darner), run <span class="path-chip">install.bat</span>, and press <span class="path-chip">F4</span> (or <span class="path-chip">RB + D-pad Left</span>) in-game. <strong>Keep only ONE copy of <span class="path-chip">ViceHook.dll</span>!</strong>',
+          acTitle: "🌍 General Guide: Port ANY GTA V Car to GTA VI",
+          acPill: "5 Quick Steps",
+          acS1: '<strong>Load model in <span class="ar-chip">1. الموتر</span>:</strong> Drop your <span class="path-chip">dlc.rpf</span>, <span class="path-chip">.yft</span>, <span class="path-chip">.obj</span>, or <span class="path-chip">.glb</span> vehicle into Czft.',
+          acS2: '<strong>Pick a green donor in <span class="ar-chip">2. سيارة اللعبة</span>:</strong> Select the closest matching green-dot donor vehicle.',
+          acS3: '<strong>Hide overlapping parts in <span class="ar-chip pink">6. قطع سيارة اللعبة</span>:</strong> Hide overlapping <span class="ar-chip pink">الشاصي</span>, <span class="ar-chip pink">الداخلية</span> &amp; <span class="ar-chip pink">الشكمان</span> and verify alignment with <span class="ar-chip">الموتر على السيارة</span>.',
+          acS4: '<strong>Enable Add-on &amp; convert:</strong> Turn ON both <span class="ar-chip green">ركّبها في اللعبة</span> and <span class="ar-chip green">سيارة جديدة</span>, then click <span class="ar-chip pink">حوّل وركّب</span>.',
+          acS5: '<strong>Add to <span class="path-chip">vehicles.txt</span> &amp; spawn:</strong> Paste the spawn name &amp; 64-bit hash into <span class="path-chip">vehicles.txt</span> or use <strong>Spawner &gt; Spawn by Hash</strong>.',
+          acWarnTitle: "Save-Game Safety Reminder",
+          acWarnDesc: 'Before removing any add-on car from <span class="ar-chip">سياراتي المركّبة</span>, always sell the car in-game and save first to prevent black-screen save loads.',
+          heroHashNote: '⚠️ <strong>Important:</strong> <span class="path-chip">pegout</span> and <span class="path-chip">0x6933BDCEB0D48ED1</span> are <strong>example values from one conversion</strong>! Your spawn name &amp; 64-bit hash are <strong>different for each user/conversion</strong> and appear inside Czft\'s <strong>success popup</strong> right after clicking <span class="ar-chip pink">حوّل وركّب</span>.',
+          heroPathLmb: '📂 <strong>LarpMoreBetter:</strong> <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\bin\\mods\\ALI TRAINER\\vehicles.txt</span> (or <span class="path-chip">&lt;LarpMoreBetter folder&gt;\\mods\\ALI TRAINER\\vehicles.txt</span>). For Kerosene, replace <span class="path-chip">ALI TRAINER</span> with <span class="path-chip">Kerosene</span>.',
+          heroPathVodka: '📂 <strong>VODKA:</strong> <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\ALI TRAINER\\vehicles.txt</span> or <span class="path-chip">%LOCALAPPDATA%\\VODKA\\mods\\Kerosene\\vehicles.txt</span>',
+          heroTplLabel: "🧩 Template (replace with your popup values)",
+          heroExLabel: "📌 Example entry",
           footerCopy: "MIT Licensed documentation and HTML template."
         }
       };
@@ -1606,6 +1881,15 @@
           const k = el.getAttribute("data-i18n");
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
+        const tplCode = document.getElementById("heroTplCode");
+        const tplCopy = document.getElementById("heroTplCopy");
+        if (tplCode && tplCopy) {
+          const val = lang === "fa"
+            ? "Coupes & Sedans|<نام_اسپاون_شما>|<کد_هش_شما>|name=Peugeot 405"
+            : "Coupes & Sedans|<your_spawn_name>|<your_64bit_hash>|name=Peugeot 405";
+          tplCode.textContent = val;
+          tplCopy.setAttribute("data-copy", val);
+        }
       }
 
       langToggle.addEventListener("click", () => setLang(currentLang === "fa" ? "en" : "fa"));

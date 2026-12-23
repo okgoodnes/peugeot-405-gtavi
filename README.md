@@ -2,7 +2,7 @@
 
 > **⚠️ مستندسازی غیررسمی جامعه کاربران:** این مخزن هیچ وابستگی به Rockstar Games ندارد. تمام مسیرهای شخصی در اسکرین‌شات‌ها پاک‌سازی شده‌اند.
 
-مستندسازی کامل به زبان **فارسی** (به‌همراه خلاصه انگلیسی در انتها) برای تبدیل و نصب مود **پژو ۴۰۵** با ابزار **`Czft v1.7.0`**، **`s21carloader`**، **`carloader.dll`** و **`Kerosene` / `ALI TRAINER`** روی لانچرهای **`VODKA`** و **`LarpMoreBetter`**. [نشانی سایت راهنما (پس از فعال‌سازی Pages)](https://okgoodnes.github.io/peugeot-405-gtavi/).
+مستندسازی کامل به زبان **فارسی** (به‌همراه خلاصه انگلیسی در انتها) برای تبدیل و نصب مود **پژو ۴۰۵** با ابزار **`Czft v1.7.0`**، **`s21carloader`**، **`carloader.dll`** و **`Kerosene Trainer`** روی لانچرهای **`VODKA`** و **`LarpMoreBetter`**. [مشاهده سایت راهنما](https://okgoodnes.github.io/peugeot-405-gtavi/).
 
 ---
 
@@ -13,23 +13,35 @@
 | [**دانلود V2VI_CarPorter.exe**](https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/V2VI_CarPorter.exe) *(v2.2)* | **`6.10 MiB`** (`6.40 MB` / `6,398,464 bytes`) | `8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90` | GitHub Releases |
 | [**دانلود dlc.rpf**](https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/dlc.rpf) *(پژو ۴۰۵)* | **`32.80 MiB`** (`34.39 MB` / `34,390,528 bytes`) | `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20` | GitHub Releases |
 
-[مشاهده همه نسخه‌ها در GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases).
-
 > **`V2VI_CarPorter.exe` (نسخه v2.2)** به‌صورت خودکار پیش‌نیازهای **`s21carloader`**، **`Czft`** و **`Kerosene`** را آماده می‌کند و راهنمای **عربی ← فارسی Czft** را داخل خودش دارد.
 
 ---
 
-## 🎯 اطلاعات سریع اسپاون (Spawn Quick Reference)
+## 🎯 اطلاعات سریع اسپاون و مسیر `vehicles.txt` (Spawn Quick Reference)
+
+> **⚠️ نکته مهم درباره هش و نام اسپاون:** مقادیر `pegout` و `0x6933BDCEB0D48ED1` فقط **نمونه (Example)** یک تبدیل هستند! **نام اسپاون و هش ۶۴ بیتی برای هر کاربر/تبدیل متفاوت است** و دقیقاً در **پنجره پیام موفقیت برنامه `Czft`** بلافاصله بعد از کلیک روی **`حوّل وركّب`** نمایش داده می‌شود.
 
 | مشخصه | مقدار |
 | --- | --- |
-| نام اسپاون (`Spawn Name`) | `pegout` |
-| هش مدل (`Model Hash`) | `0x6933BDCEB0D48ED1` |
+| نام اسپاون — **نمونه** (`Spawn Name`) | `pegout` *(مقدار واقعی خود را از پیام موفقیت `Czft` بردارید)* |
+| هش مدل — **نمونه** (`Model Hash`) | `0x6933BDCEB0D48ED1` *(برای هر تبدیل متفاوت است)* |
 | خودروی پایه پیشنهادی (پاک و بدون بیرون‌زدگی) | `greta` |
 | خودروی پایه متعادل (دو دیفرانسیل AWD) | `sultan` |
 | جایگزین پرسرعت | `schafter3` / `vstr` |
+| مسیر **`vehicles.txt`** در **`LarpMoreBetter`** | `<LMB>\bin\mods\ALI TRAINER\vehicles.txt` *(یا `<LMB>\mods\ALI TRAINER\vehicles.txt` اگر `mods` در ریشه باشد؛ برای Kerosene جایگزین کنید)* |
+| مسیر **`vehicles.txt`** در **`VODKA`** | `%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt` یا `%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt` |
 
-خط آماده برای اضافه کردن به فایل `vehicles.txt`:
+**قالب کلی برای ویرایش و قرار دادن در `vehicles.txt`:**
+
+```text
+# فارسی:
+Coupes & Sedans|<نام_اسپاون_شما>|<کد_هش_شما>|name=Peugeot 405
+
+# English:
+Coupes & Sedans|<your_spawn_name>|<your_64bit_hash>|name=Peugeot 405
+```
+
+**نمونه واقعی یک تبدیل (Example):**
 
 ```text
 Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
@@ -137,10 +149,55 @@ Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
 
 ---
 
+## 📂 مسیر دقیق فایل `vehicles.txt` (افزودن دستی ماشین به منوی اسپاون)
+
+| لانچر | مسیر دقیق فایل `vehicles.txt` |
+| --- | --- |
+| **`LarpMoreBetter`** | `<پوشه LarpMoreBetter>\bin\mods\ALI TRAINER\vehicles.txt` یا `<پوشه LarpMoreBetter>\mods\ALI TRAINER\vehicles.txt` (اگر `mods` در ریشه باشد). برای Kerosene، `ALI TRAINER` را با `Kerosene` جایگزین کنید. |
+| **`VODKA`** | `%LOCALAPPDATA%\VODKA\mods\ALI TRAINER\vehicles.txt` یا `%LOCALAPPDATA%\VODKA\mods\Kerosene\vehicles.txt` |
+
+> **نکته:** برنامه `V2VI_CarPorter.exe` می‌تواند فایل `vehicles.txt` را به‌صورت خودکار پیدا کرده و با ساخت نسخه پشتیبان (`.bak`) این خط را اضافه کند.
+
+خط آماده برای **پژو ۴۰۵**:
+
+```text
+Coupes & Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405
+```
+
+قالب کلی برای **هر خودروی دیگر**:
+
+```text
+<Category>|<spawn_name>|<0x64bit_hash>|name=<Display Name>
+```
+
+---
+
+## 🛠️ نصب دستی پیش‌نیازها (Manual Prerequisite Installation)
+
+| ابزار | لینک رسمی | مسیر و دستور نصب دستی |
+| --- | --- | --- |
+| **`s21carloader` (v1.3+)** | https://github.com/Parricidium/s21carloader/releases | فایل `s21carloader.dll` را داخل `<Launcher>\mods\` استخراج کنید و فایل `<Launcher>\mods\s21carloader\s21carloader.ini` را با محتوای `game=<GTA_VI_Game_Folder>` (پوشه حاوی `levels.rpf`) بسازید. |
+| **`Czft` & `carloader.dll`** | https://github.com/Lqpv/Czft/releases | برنامه `Czft` را هرجای سیستم استخراج کنید؛ فایل `carloader.dll` را داخل `<Launcher>\mods\` (و در `LarpMoreBetter` اگر پوشه `bin\` وجود دارد داخل `<Launcher>\bin\mods\`) کپی کنید. |
+| **`Kerosene Trainer`** | https://github.com/ACDevkit/Kerosene | فایل `Kerosene-...-larp.zip` را برای `LarpMoreBetter` / `VODKA` / `CNF-Larp` (یا `-victory-darner.zip` برای `VIctory` / `Darner`) دانلود و `install.bat` را اجرا کنید. داخل بازی با **`F4`** (یا `RB + D-pad Left`) باز می‌شود. **فقط یک نسخه از `ViceHook.dll` نگه دارید!** |
+
+---
+
+## 🌍 راهنمای کلی پورت **هر ماشین GTA V** به GTA VI
+
+1. **بارگذاری مدل در `1. الموتر`:** فایل `dlc.rpf`، `.yft`، `.obj` یا `.glb` خودروی دلخواه را در Czft وارد کنید.
+2. **انتخاب Donor سبز در `2. سيارة اللعبة`:** نزدیک‌ترین خودروی پایه با نقطه سبز را برگزینید.
+3. **حذف قطعات هم‌پوشان در `6. قطع سيارة اللعبة`:** شاسی (`الشاصي`)، داشبورد/کابین (`الداخلية`) و اگزوز (`الشكمان`) را مخفی کنید و با `الموتر على السيارة` هم‌ترازی را چک کنید.
+4. **فعال‌سازی Add-on و تبدیل:** هر دو کلید **`ركّبها في اللعبة`** و **`سيارة جديدة`** را روشن کنید و **`حوّل وركّب`** را بزنید.
+5. **ثبت در `vehicles.txt` و اسپاون:** نام و هش ۶۴ بیتی نمایش‌داده‌شده در پیام موفقیت را با قالب `<Category>|<spawn_name>|<0x64bit_hash>|name=<Display Name>` در `vehicles.txt` قرار دهید یا از **Spawner > Spawn by Hash** اسپاون کنید.
+
+> **🛑 هشدار ایمنی سیو:** قبل از حذف هر ماشین Add-on از **`سياراتي المركّبة`**، حتماً آن را داخل بازی بفروشید و یک‌بار Save بگیرید تا هنگام لود سیو با صفحه سیاه مواجه نشوید!
+
+---
+
 ## 🇬🇧 English Summary
 
-Unofficial community guide (Persian-first, with an **فارسی / English** toggle on the GitHub Pages site) documenting how to convert the **Peugeot 405** GTA V add-on mod (`dlc.rpf` from [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases), `32.80 MiB` / `34,390,528 bytes`, SHA-256: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`) into GTA VI PC-port (`VODKA` / `LarpMoreBetter`) using **Czft v1.7.0**, **s21carloader**, `carloader.dll`, and **Kerosene** / **ALI TRAINER**.
+Unofficial community guide (Persian-first, with an **فارسی / English** toggle on the GitHub Pages site) documenting how to convert the **Peugeot 405** GTA V add-on mod ([`dlc.rpf` from GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases/latest/download/dlc.rpf), `32.80 MiB` / `34,390,528 bytes`, SHA-256: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`) into GTA VI PC-port (`VODKA` / `LarpMoreBetter`) using **Czft v1.7.0**, **s21carloader**, `carloader.dll`, and **Kerosene Trainer**.
 
-> **Downloads:** Both files are published as GitHub Release assets. Use the Releases links above for the latest version.
+> **Downloads:** The tool and mod files are distributed separately as GitHub Release assets.
 
 Documentation and HTML template are licensed under the [MIT License](LICENSE).

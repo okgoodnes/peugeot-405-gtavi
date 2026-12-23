@@ -1,24 +1,23 @@
-راهنمای انتشار سایت و فایل‌های دانلود
+راهنمای انتشار و به‌روزرسانی سایت روی GitHub Pages
 
-این مخزن برای GitHub Pages آماده شده است:
-- سورس سایت: index.html
-- فایل‌های تصویری: assets/
-- دانلودهای سایت: از GitHub Releases (لینک دانلود مستقیم آخرین نسخه در خود صفحه است)
-- نشانی سایت پس از فعال‌سازی Pages: https://okgoodnes.github.io/peugeot-405-gtavi/
-- انتشارها: https://github.com/okgoodnes/peugeot-405-gtavi/releases
+این مخزن از قبل برای GitHub Pages آماده شده است:
+- فایل سایت: `index.html`
+- مستندات: `README.md` و `PUBLISH_STEPS_FA.txt`
+- تصاویر: `assets/`
+- فایل راهنمای ورودی خودرو: `vehicles_entry.txt`
+- نشانی سایت: https://okgoodnes.github.io/peugeot-405-gtavi/
 
-برای فعال‌سازی اولیه سایت:
-1. در مخزن، Settings → Pages را باز کنید.
-2. در بخش Build and deployment، گزینه Deploy from a branch را انتخاب کنید.
-3. شاخه main و پوشه /(root) را انتخاب کرده و Save را بزنید.
+## انتشار تغییرات سایت
 
-برای انتشار نسخه جدید:
-1. فایل‌های موردنیاز را به یک Release جدید در مخزن اضافه کنید.
-2. نام فایل‌ها را ثابت نگه دارید تا لینک‌های دانلود سایت به آخرین Release هدایت شوند:
-   - dlc.rpf
-   - V2VI_CarPorter.exe
-3. برای تغییر صفحه، فایل‌های HTML و assets را در شاخه main به‌روزرسانی کنید.
+1. فایل‌های منبع (`index.html`، `README.md`، `PUBLISH_STEPS_FA.txt`، `vehicles_entry.txt` و تصاویر `assets/`) را در شاخه `main` به‌روزرسانی کنید.
+2. در مخزن، به **Settings → Pages** بروید.
+3. در بخش **Build and deployment**، گزینه **Deploy from a branch**، شاخه `main` و پوشه `/(root)` را انتخاب و ذخیره کنید.
+4. پس از پایان انتشار، سایت را در نشانی بالا بررسی کنید.
 
-هش SHA-256 فایل‌های فعلی:
-- dlc.rpf: f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20
-- V2VI_CarPorter.exe: 8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90
+## فایل‌های دانلود
+
+فایل‌های اجرایی و بسته‌های بازی را در فایل‌های منبع یا پوشه `downloads/` این مخزن قرار ندهید. لینک‌های صفحه به دارایی‌های موجود در [GitHub Releases](https://github.com/okgoodnes/peugeot-405-gtavi/releases) اشاره می‌کنند؛ پیش از انتشار یا تغییر این دارایی‌ها، مجوز توزیع آن‌ها را بررسی کنید.
+
+هش‌های SHA-256 فعلی:
+- `V2VI_CarPorter.exe`: `8f666c63310425a1e194dc487055871e4931261006389dce3b659d0e961d0b90`
+- `dlc.rpf`: `f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20`
