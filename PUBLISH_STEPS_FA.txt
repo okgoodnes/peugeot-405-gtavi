@@ -1,0 +1,41 @@
+راهنمای سریع انتشار روی GitHub Pages (به همراه نکته مهم درباره dlc.rpf!)
+
+⚠️ نکته بسیار مهم درباره حجم فایل dlc.rpf:
+حجم واقعی فایل downloads/dlc.rpf برابر است با:
+- 32.80 MiB (34.39 MB / 34,390,528 bytes)
+- SHA-256: f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20
+
+چون این حجم بیشتر از سقف ۲۵ مگابایت آپلودر مرورگر GitHub (Upload files) است:
+- آپلود مستقیم downloads/dlc.rpf از طریق مرورگر رد می‌شود!
+- دو راه بسیار ساده دارید:
+  الف) آپلود dlc.rpf در بخش Releases مخزن (پیشنهادی، پشتیبانی تا ۲ گیگابایت!)
+       سپس لینک دانلود در index.html و README.md را به لینک فایل در Release تغییر دهید.
+  ب) یا آپلود با GitHub Desktop / Git CLI (چون از سقف ۱۰۰ مگابایت Git کمتر است، مستقیم داخل پوشه downloads/ آپلود و push می‌شود و لینک ./downloads/dlc.rpf دقیقاً کار می‌کند!).
+
+---
+مراحل آپلود سایت در ۴ گام:
+
+مرحله ۱: ساخت مخزن (Repository) جدید در GitHub
+1. وارد حساب GitHub خود شوید و روی + → New repository کلیک کنید.
+2. یک نام دلخواه بزنید (مثلاً: peugeot405-gtavi-guide).
+3. حالت مخزن را روی Public بگذارید و Create repository را بزنید.
+
+مرحله ۲: آپلود فایل‌های سایت
+1. این فایل‌ها و پوشه‌ها را از طریق uploading an existing file در ریشه مخزن قرار دهید:
+   - index.html
+   - README.md
+   - vehicles_entry.txt
+   - .nojekyll
+   - PUBLISH_STEPS_FA.txt
+   - LICENSE
+   - پوشه assets/ (همه تصاویر .webp داخل آن)
+   (اگر از مرورگر استفاده می‌کنید، downloads/dlc.rpf را در Release آپلود کنید؛ اگر از GitHub Desktop / Git CLI استفاده می‌کنید، کل پوشه downloads/ را هم مستقیم push کنید!)
+2. روی دکمه سبز Commit changes کلیک کنید.
+
+مرحله ۳: فعال‌سازی GitHub Pages
+1. به Settings → Pages بروید.
+2. Source: Deploy from a branch
+3. Branch: main و Folder: / (root) → Save.
+
+مرحله ۴: مشاهده سایت
+حدود ۱ تا ۲ دقیقه صبر کنید و صفحه را رفرش کنید؛ لینک سایت شما (https://<USERNAME>.github.io/<REPO_NAME>/) بالای صفحه ظاهر می‌شود!

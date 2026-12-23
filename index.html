@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚗 راهنمای فارسی تبدیل پژو ۴۰۵ به GTA VI PC-Port | Czft v1.7.0</title>
+  <meta name="description" content="راهنمای کامل فارسی و دوزبانه تبدیل و نصب مود پژو ۴۰۵ (GTA V) در پورت PC بازی GTA VI با ابزار Czft v1.7.0، s21carloader و Kerosene به همراه ترجمه کامل محیط عربی Czft." />
+  <style>
+    :root {
+      --bg: #070a12;
+      --surface: #0f1625;
+      --surface-2: #151e33;
+      --surface-3: #1c2742;
+      --border: #253352;
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text: #f1f5fb;
+      --text-muted: #9aa9c4;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --pink: #fb7185;
+      --pink-soft: rgba(251, 113, 133, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.13);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+      --font-fa: "Vazirmatn", "IRANSans", "Tahoma", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-en: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.15), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(251, 113, 133, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 42%, rgba(167, 139, 250, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-fa);
+      line-height: 1.78;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en);
+      line-height: 1.65;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 10, 18, 0.84);
+      border-bottom: 1px solid rgba(37, 51, 82, 0.85);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+      flex-shrink: 0;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.16));
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-toggle:hover {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero { padding: 40px 0 22px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(21, 30, 51, 0.94), rgba(12, 18, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -90px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.55rem);
+      line-height: 1.3;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #fecdd3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(7, 10, 18, 0.72);
+      color: var(--text);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .info-pill.cyan { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; background: var(--cyan-soft); }
+    .info-pill.pink { border-color: rgba(251, 113, 133, 0.45); color: #fda4af; background: var(--pink-soft); }
+    .info-pill.emerald { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; background: var(--emerald-soft); }
+    .info-pill.purple { border-color: rgba(167, 139, 250, 0.45); color: #ddd6fe; background: var(--purple-soft); }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .badge-box {
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .badge-label { font-size: 0.78rem; color: var(--text-muted); }
+
+    .badge-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-value {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-all;
+    }
+
+    .badge-value.cyan { color: #7dd3fc; }
+    .badge-value.emerald { color: #6ee7b7; }
+    .badge-value.amber { color: #fde68a; }
+
+    .mini-copy, .copy-btn {
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .mini-copy:hover, .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
+
+    .mini-copy.copied, .copy-btn.copied {
+      color: #6ee7b7;
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    /* Sections */
+    section { padding: 20px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-pill {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .section-pill.pink { background: var(--pink-soft); color: #fda4af; border-color: rgba(251, 113, 133, 0.35); }
+    .section-pill.emerald { background: var(--emerald-soft); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .highlight-card {
+      background: linear-gradient(155deg, rgba(28, 39, 66, 0.9), rgba(15, 22, 37, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 14px 36px rgba(251, 191, 36, 0.08);
+    }
+
+    /* Inline Arabic & Path chips */
+    .ar-chip {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.89em;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+      margin: 0 2px;
+    }
+
+    .ar-chip.red {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
+    .ar-chip.green {
+      background: var(--emerald-soft);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .ar-chip.pink {
+      background: var(--pink-soft);
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #fecdd3;
+    }
+
+    .path-chip {
+      display: inline-block;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin: 0 2px;
+    }
+
+    /* Status Legend Bar */
+    .status-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-tile {
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: rgba(7, 10, 18, 0.65);
+    }
+
+    .status-tile.red { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.08); }
+    .status-tile.green { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.08); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: start;
+      border-bottom: 1px solid rgba(37, 51, 82, 0.72);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-3);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .group-row td {
+      background: rgba(21, 30, 51, 0.95);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-badge.ok { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .status-badge.warn { background: var(--amber-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .status-badge.best { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+
+    /* Visual Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .shot-img-wrap {
+      position: relative;
+      background: #05080f;
+      cursor: zoom-in;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .shot-card:hover .shot-img-wrap img { transform: scale(1.03); }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-end: 10px;
+      background: rgba(7, 10, 18, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .shot-body {
+      padding: 15px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-step {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .shot-body h3 { font-size: 1rem; color: var(--text); }
+    .shot-body p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Code Copy Box */
+    .code-block-wrap {
+      margin-top: 12px;
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      background: rgba(21, 30, 51, 0.82);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    pre {
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.89rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    /* Warning Callout */
+    .warning-callout {
+      margin-top: 16px;
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(15, 22, 37, 0.96));
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .warning-icon { font-size: 1.45rem; flex-shrink: 0; line-height: 1.2; }
+    .warning-callout h3 { font-size: 1.03rem; color: #fecdd3; margin-bottom: 4px; }
+    .warning-callout p { font-size: 0.92rem; color: #e2e8f0; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 5, 10, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: min(1100px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      inset-inline-end: 22px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover { border-color: var(--cyan); }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 26px 0 46px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .disclaimer-box {
+      background: rgba(15, 22, 37, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .disclaimer-box strong { color: var(--text); }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-refs { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero-card { padding: 24px 18px; }
+      .card { padding: 16px; }
+    }
+
+    /* Download Card */
+    .dl-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(15, 22, 37, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 12px 34px rgba(16, 185, 129, 0.10);
+    }
+
+    .dl-info h2 { font-size: 1.24rem; margin-bottom: 6px; color: var(--text); }
+    .dl-info p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .dl-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sha-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .sha-text {
+      font-family: var(--font-mono);
+      color: #a7f3d0;
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-all;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #061018;
+      font-weight: 800;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+      transition: transform 0.14s ease, box-shadow 0.15s ease;
+    }
+
+    .dl-btn:hover {
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+    }
+
+    @media (max-width: 760px) {
+      .dl-card { grid-template-columns: 1fr; }
+      .dl-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brandTitle">🚗 راهنمای پژو ۴۰۵ برای GTA VI</span>
+      </div>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Section navigation">
+          <a href="#czft-guide" data-i18n="navCzft">راهنمای منوی عربی</a>
+          <a href="#gallery" data-i18n="navGallery">گالری مراحل</a>
+          <a href="#donors" data-i18n="navDonors">مقایسه خودروها</a>
+          <a href="#troubleshooting" data-i18n="navFaq">عیب‌یابی</a>
+        </nav>
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle language">
+          🌐 <span id="langToggleLabel">English</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow" data-i18n="heroBadge">⚠️ راهنمای غیررسمی فارسی جامعه کاربران • بدون هیچ فایل دارای کپی‌رایت</div>
+        <h1 data-i18n="heroTitle">تبدیل و نصب پژو ۴۰۵ (GTA V) در پورت PC بازی GTA VI</h1>
+        <p class="subtitle" data-i18n="heroSubtitle">
+          آموزش کامل و تصویری ویژه فارسی‌زبانان: دقیقاً یاد بگیرید هر دکمه و منوی عربی برنامه Czft v1.7.0 چه معنایی دارد، چطور داشبورد و شاسی اضافه را حذف کنید و چطور پژو ۴۰۵ را روی VODKA / LarpMoreBetter با Kerosene اسپاون کنید.
+        </p>
+
+        <div class="pill-row">
+          <span class="info-pill cyan">Czft v1.7.0</span>
+          <span class="info-pill emerald">VODKA / LarpMoreBetter</span>
+          <span class="info-pill pink">s21carloader + carloader.dll</span>
+          <span class="info-pill purple">Kerosene / ALI TRAINER</span>
+        </div>
+
+        <div class="badges-grid">
+          <div class="badge-box">
+            <span class="badge-label" data-i18n="badgeSpawnName">🔑 نام اسپاون (Spawn Name)</span>
+            <div class="badge-value-row">
+              <span class="badge-value cyan">pegout</span>
+              <button class="mini-copy" type="button" data-copy="pegout" data-i18n="copyShort">کپی</button>
+            </div>
+          </div>
+          <div class="badge-box">
+            <span class="badge-label" data-i18n="badgeHash">🔢 هش مدل (Model Hash)</span>
+            <div class="badge-value-row">
+              <span class="badge-value emerald">0x6933BDCEB0D48ED1</span>
+              <button class="mini-copy" type="button" data-copy="0x6933BDCEB0D48ED1" data-i18n="copyShort">کپی</button>
+            </div>
+          </div>
+          <div class="badge-box">
+            <span class="badge-label" data-i18n="badgeBestDonor">⭐ بهترین Donor تست‌شده</span>
+            <div class="badge-value-row">
+              <span class="badge-value amber">greta</span>
+              <button class="mini-copy" type="button" data-copy="greta" data-i18n="copyShort">کپی</button>
+            </div>
+          </div>
+          <div class="badge-box">
+            <span class="badge-label" data-i18n="badgeAltDonor">⚡ جایگزین AWD / پرسرعت</span>
+            <div class="badge-value-row">
+              <span class="badge-value">sultan / schafter3</span>
+              <button class="mini-copy" type="button" data-copy="sultan" data-i18n="copyShort">کپی</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Direct Download Card -->
+    <section id="download">
+      <div class="dl-card">
+        <div class="dl-info">
+          <h2 data-i18n="dlTitle">⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)</h2>
+          <p data-i18n="dlDesc">فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.</p>
+          <div class="dl-meta-row">
+            <span class="info-pill emerald">32.80 MiB (34.39 MB)</span>
+            <span class="info-pill cyan">34,390,528 bytes</span>
+          </div>
+          <div class="sha-row">
+            <strong>SHA-256:</strong>
+            <span class="sha-text">f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20</span>
+            <button class="mini-copy" type="button" data-copy="f1bfa7e039f7044c2fe21ca79f2f1bb36f61ef2adc41b5da5cc8ad784926da20" data-i18n="copyShort">کپی</button>
+          </div>
+        </div>
+        <a class="dl-btn" href="./downloads/dlc.rpf" download="dlc.rpf" data-i18n="dlButton">⬇️ دانلود dlc.rpf</a>
+      </div>
+    </section>
+
+    <!-- Front-and-center Persian guide for Arabic Czft UI -->
+    <section id="czft-guide">
+      <div class="section-head">
+        <h2 data-i18n="czftGuideTitle">🧭 راهنمای فارسی کار با محیط عربی Czft (چیکار کنید؟)</h2>
+        <span class="section-pill pink" data-i18n="czftGuidePill">مهم‌ترین بخش برای فارسی‌زبانان</span>
+      </div>
+      <div class="card highlight-card">
+        <div class="status-banner">
+          <div class="status-tile red" data-i18n="statusRed">
+            🔴 وضعیت بالا سمت چپ: <span class="ar-chip red">ناقص إعداد</span> — تنظیم ناقص است! هنوز مسیر پوشه اصلی بازی حاوی <span class="path-chip">levels.rpf</span> انتخاب نشده است. روی آیکون <span class="ar-chip">⚙</span> کلیک کنید.
+          </div>
+          <div class="status-tile green" data-i18n="statusGreen">
+            🟢 وضعیت بالا سمت چپ: <span class="ar-chip green">جاهز</span> — تنظیمات کامل است و برنامه آماده تبدیل و نصب پژو ۴۰۵ می‌باشد!
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thSection">بخش</th>
+                <th data-i18n="thArabic">دکمه / نوشته عربی در Czft</th>
+                <th data-i18n="thAction">معنی و دقیقاً چیکار باید بکنید</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="3" data-i18n="grpTop">🔝 تنظیمات و تب‌های بالای برنامه</td></tr>
+              <tr>
+                <td data-i18n="secGear">تنظیمات بالا چپ</td>
+                <td><span class="ar-chip">⚙</span></td>
+                <td data-i18n="actGear">مسیر پوشه اصلی بازی حاوی <span class="path-chip">levels.rpf</span> را بدهید (<strong>نه</strong> پوشه لانچر!).</td>
+              </tr>
+              <tr>
+                <td data-i18n="secTab1">تب اول بالا</td>
+                <td><span class="ar-chip">المحرر</span></td>
+                <td data-i18n="actTab1">صفحه اصلی مبدل خودرو (جایی که مدل را تبدیل می‌کنید).</td>
+              </tr>
+              <tr>
+                <td data-i18n="secTab2">تب دوم بالا</td>
+                <td><span class="ar-chip">سياراتي المركّبة</span></td>
+                <td data-i18n="actTab2">لیست ماشین‌های نصب‌شده و محل حذف امن مود (بعد از فروش داخل بازی!).</td>
+              </tr>
+              <tr>
+                <td data-i18n="secTab3">تب سوم بالا</td>
+                <td><span class="ar-chip">مود مانويل</span></td>
+                <td data-i18n="actTab3">حالت دستی.</td>
+              </tr>
+              <tr>
+                <td data-i18n="secTab4">تب چهارم بالا</td>
+                <td><span class="ar-chip">الجديد والشرح</span></td>
+                <td data-i18n="actTab4">توضیحات، آموزش و تغییرات نسخه.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grpSteps">📋 مراحل ۷گانه ستون سمت راست</td></tr>
+              <tr>
+                <td>1</td>
+                <td><span class="ar-chip">1. الموتر</span></td>
+                <td data-i18n="actS1">فایل <span class="path-chip">dlc.rpf</span> مود پژو ۴۰۵ خودتان را بکشید و اینجا بیندازید.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><span class="ar-chip">2. سيارة اللعبة</span></td>
+                <td data-i18n="actS2">یک ماشین پایه با <strong>نقطه سبز</strong> انتخاب کنید (پیشنهادی: <span class="path-chip">greta</span>، <span class="path-chip">sultan</span> یا <span class="path-chip">schafter3</span>).</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><span class="ar-chip">3. المقاس والاتجاه</span></td>
+                <td data-i18n="actS3">اندازه و جهت خودرو (معمولاً روی <span class="path-chip">100%</span> باقی بماند).</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><span class="ar-chip">4. لوحة الأرقام</span></td>
+                <td data-i18n="actS4">تنظیم جای پلاک خودرو.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><span class="ar-chip">5. التصادم</span></td>
+                <td data-i18n="actS5">کالیژن / مدل برخورد خودرو.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><span class="ar-chip pink">6. قطع سيارة اللعبة</span></td>
+                <td data-i18n="actS6"><strong>مهم‌ترین بخش!</strong> قطعات اضافه ماشین پایه را مخفی/حذف کنید تا داشبورد و شاسی از پژو ۴۰۵ بیرون نزند.</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><span class="ar-chip green">7. الفحص → تمام</span></td>
+                <td data-i18n="actS7">بررسی سلامت نهایی؛ وقتی سبز (<span class="ar-chip green">تمام</span>) شد یعنی همه‌چیز آماده است.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grpStep6">🧰 دکمه‌های گام ۶ (حذف قطعات هم‌پوشان)</td></tr>
+              <tr>
+                <td data-i18n="lblHide">⚠️ حذف کنید</td>
+                <td><span class="ar-chip pink">الشاصي</span></td>
+                <td data-i18n="actChassis">شاسی ماشین پایه — <strong>حتماً حذف/خاموش کنید</strong> تا زیر بدنه بیرون نزند.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblHide2">⚠️ حذف کنید</td>
+                <td><span class="ar-chip pink">الداخلية</span></td>
+                <td data-i18n="actInterior">داشبورد و کابین داخلی — <strong>حتماً حذف/خاموش کنید</strong> تا داخل کابین تداخل نداشته باشد.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblHide3">⚠️ حذف کنید</td>
+                <td><span class="ar-chip pink">الشكمان</span></td>
+                <td data-i18n="actExhaust">اگزوز ماشین پایه — <strong>حذف/خاموش کنید</strong>.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblOpt">اختیاری</td>
+                <td><span class="ar-chip">المكينة</span> / <span class="ar-chip">المساعدات</span></td>
+                <td data-i18n="actEng">موتور (<span class="ar-chip">المكينة</span>) و کمک‌فنرها (<span class="ar-chip">المساعدات</span>) — فقط در صورت بیرون‌زدگی مخفی کنید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblOpt2">اختیاری</td>
+                <td><span class="ar-chip">المحاور</span> / <span class="ar-chip">الخزان</span></td>
+                <td data-i18n="actAxle">محورها (<span class="ar-chip">المحاور</span>) و باک (<span class="ar-chip">الخزان</span>).</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblReset">بازنشانی</td>
+                <td><span class="ar-chip">رجّع كل القطع</span></td>
+                <td data-i18n="actReset">اگر اشتباه حذف کردید، همه قطعات را برمی‌گرداند.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grpBottom">🎥 دکمه‌های پایین وسط (پیش‌نمایش سه‌بعدی)</td></tr>
+              <tr>
+                <td data-i18n="lblCheck">چک تداخل</td>
+                <td><span class="ar-chip">الموتر على السيارة</span></td>
+                <td data-i18n="actOverlay">هر دو مدل را روی هم نمایش می‌دهد تا بیرون‌زدگی داشبورد و شاسی را ببینید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblCol">کالیژن</td>
+                <td><span class="ar-chip">التصادم: مخفي</span></td>
+                <td data-i18n="actCol">نمایش یا مخفی کردن لایه برخورد (Collision).</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblColor">رنگ</td>
+                <td><span class="ar-chip">ألوان</span></td>
+                <td data-i18n="actColor">تغییر رنگ بدنه در پیش‌نمایش.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblCam">دوربین</td>
+                <td><span class="ar-chip">زاوية / جنب / قدام / ورا / فوق / وسط</span></td>
+                <td data-i18n="actCam">سه‌رخ / کنار / جلو / عقب / بالا / وسط.</td>
+              </tr>
+
+              <tr class="group-row"><td colspan="3" data-i18n="grpFinal">🚀 کلیدهای نهایی پایین راست</td></tr>
+              <tr>
+                <td data-i18n="lblOn1">✅ روشن کنید</td>
+                <td><span class="ar-chip green">ركّبها في اللعبة</span></td>
+                <td data-i18n="actInstall">نصب مستقیم خودرو داخل پوشه بازی.</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblOn2">✅ روشن کنید</td>
+                <td><span class="ar-chip green">سيارة جديدة</span></td>
+                <td data-i18n="actAddon">اضافه کردن به‌عنوان ماشین جدید (Add-on) <strong>بدون جایگزین کردن</strong> ماشین اصلی بازی!</td>
+              </tr>
+              <tr>
+                <td data-i18n="lblGo">🔥 شروع</td>
+                <td><span class="ar-chip pink">حوّل وركّب</span></td>
+                <td data-i18n="actConvert">دکمه بزرگ نارنجی/صورتی — شروع تبدیل و نصب نهایی!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Step-by-Step Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2 data-i18n="galleryTitle">🖼️ گالری تصویری مراحل (کلیک برای بزرگ‌نمایی)</h2>
+        <span class="section-pill emerald" data-i18n="galleryPill">✅ مسیرهای شخصی پاک‌سازی شده‌اند</span>
+      </div>
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-lightbox-src="assets/carporter_prereqs.webp" data-lightbox-caption="بررسی پیش‌نیازها در V2VI CarPorter: وضعیت s21carloader.dll و carloader.dll (مسیرها پاک‌سازی شده‌اند)">
+            <img src="assets/carporter_prereqs.webp" alt="V2VI CarPorter Prerequisites Manager showing s21carloader.dll, s21carloader.ini, and carloader.dll" loading="lazy" />
+            <span class="zoom-hint" data-i18n="zoomHint">🔍 بزرگ‌نمایی</span>
+          </div>
+          <div class="shot-body">
+            <span class="shot-step" data-i18n="shot1Step">گام ۱ — پیش‌نیازها</span>
+            <h3 data-i18n="shot1Title">بررسی s21carloader و carloader.dll</h3>
+            <p data-i18n="shot1Desc">در مدیریت پیش‌نیازها وضعیت <span class="path-chip">s21carloader.dll</span>، <span class="path-chip">s21carloader.ini</span> و <span class="path-chip">carloader.dll</span> را چک کنید تا فایل‌های لودر در <span class="path-chip">mods\</span> حاضر باشند.</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-lightbox-src="assets/step6_hide_parts.webp" data-lightbox-caption="گام ۶ (قطع سيارة اللعبة): مخفی‌سازی الشاصي و الشكمان (محذوف 48) برای جلوگیری از تداخل داشبورد و شاسی">
+            <img src="assets/step6_hide_parts.webp" alt="Czft step 6 showing 48 hidden donor parts including chassis and exhaust" loading="lazy" />
+            <span class="zoom-hint" data-i18n="zoomHint">🔍 بزرگ‌نمایی</span>
+          </div>
+          <div class="shot-body">
+            <span class="shot-step" data-i18n="shot2Step">گام ۲ — رفع تداخل (محذوف 48)</span>
+            <h3 data-i18n="shot2Title">حذف قطعات اضافه در قطع سيارة اللعبة</h3>
+            <p data-i18n="shot2Desc">در گام ۶ قطعات <span class="ar-chip pink">الشاصي</span> و <span class="ar-chip pink">الشكمان</span> (و در صورت نیاز <span class="ar-chip pink">الداخلية</span>) را حذف کنید تا زیر بدنه و داخل کابین پژو ۴۰۵ کاملاً تمیز شود.</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-lightbox-src="assets/final_greta_preview.webp" data-lightbox-caption="پیش‌نمایش تمیز نهایی پژو ۴۰۵ روی greta با روشن بودن ركّبها في اللعبة و سيارة جديدة">
+            <img src="assets/final_greta_preview.webp" alt="Clean final Peugeot 405 preview on greta donor with Add-on and Install switches enabled" loading="lazy" />
+            <span class="zoom-hint" data-i18n="zoomHint">🔍 بزرگ‌نمایی</span>
+          </div>
+          <div class="shot-body">
+            <span class="shot-step" data-i18n="shot3Step">گام ۳ — آماده تبدیل</span>
+            <h3 data-i18n="shot3Title">پیش‌نمایش تمیز روی greta</h3>
+            <p data-i18n="shot3Desc">هر دو کلید <span class="ar-chip green">ركّبها في اللعبة</span> و <span class="ar-chip green">سيارة جديدة</span> روشن هستند، وضعیت <span class="ar-chip green">جاهز</span> است و روی <span class="ar-chip pink">حوّل وركّب</span> می‌زنیم.</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-lightbox-src="assets/success_popup_sultan.webp" data-lightbox-caption="پنجره موفقیت تبدیل در Czft: نمایش نام اسپاون pegout و هش 0x6933BDCEB0D48ED1 روی sultan">
+            <img src="assets/success_popup_sultan.webp" alt="Czft conversion success popup showing pegout and hash 0x6933BDCEB0D48ED1 on sultan donor" loading="lazy" />
+            <span class="zoom-hint" data-i18n="zoomHint">🔍 بزرگ‌نمایی</span>
+          </div>
+          <div class="shot-body">
+            <span class="shot-step" data-i18n="shot4Step">گام ۴ — موفقیت و اسپاون</span>
+            <h3 data-i18n="shot4Title">دریافت نام و هش اسپاون</h3>
+            <p data-i18n="shot4Desc">پیام موفقیت نشان می‌دهد خودرو با نام <span class="path-chip">pegout</span> و هش <span class="path-chip">0x6933BDCEB0D48ED1</span> روی <span class="path-chip">sultan</span> به‌صورت Add-on ساخته شده است.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Prerequisites & Launcher Matrix -->
+    <section id="launchers">
+      <div class="section-head">
+        <h2 data-i18n="launcherTitle">✅ ماتریس پیش‌نیازها و پشتیبانی لانچرها</h2>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thLauncher">لانچر / ابزار</th>
+                <th data-i18n="thSupport">وضعیت</th>
+                <th data-i18n="thNotes">نکته کلیدی</th>
+                <th data-i18n="thLink">لینک تأییدشده</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VODKA</strong></td>
+                <td><span class="status-badge ok" data-i18n="stFull">✅ پشتیبانی کامل</span></td>
+                <td data-i18n="nVodka">سازگار با <span class="path-chip">s21carloader</span> و <span class="path-chip">carloader.dll</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>LarpMoreBetter</strong></td>
+                <td><span class="status-badge ok" data-i18n="stFull">✅ پشتیبانی کامل</span></td>
+                <td data-i18n="nLmb">دارای منوی اسپاون داخلی با کلید <span class="path-chip">F4</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>CNF-Larp</strong></td>
+                <td><span class="status-badge warn" data-i18n="stCheck">🟡 بررسی دستی</span></td>
+                <td data-i18n="nCnf">از فعال بودن پوشه <span class="path-chip">mods\</span> و <span class="path-chip">carloader.dll</span> مطمئن شوید</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>VIctory</strong></td>
+                <td><span class="status-badge warn" data-i18n="stCheck">🟡 بررسی دستی</span></td>
+                <td data-i18n="nVic">فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> نگه دارید</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Darner</strong></td>
+                <td><span class="status-badge warn" data-i18n="stCheck">🟡 بررسی دستی</span></td>
+                <td data-i18n="nDar">پوشه اصلی حاوی <span class="path-chip">levels.rpf</span> را در Czft بدهید</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Czft v1.7.0</strong></td>
+                <td><span class="status-badge best" data-i18n="stReq">🔧 ابزار تبدیل</span></td>
+                <td data-i18n="nCzft">تبدیل Add-on با رابط عربی</td>
+                <td><a href="https://github.com/Lqpv/Czft/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>s21carloader</strong></td>
+                <td><span class="status-badge best" data-i18n="stReq2">📦 لودر خودرو</span></td>
+                <td data-i18n="nS21">بارگذاری خودروهای جدید داخل بازی</td>
+                <td><a href="https://github.com/Parricidium/s21carloader/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Kerosene</strong></td>
+                <td><span class="status-badge best" data-i18n="stReq3">🎮 ترینر اسپاون</span></td>
+                <td data-i18n="nKer">اسپاون با هش یا نام (یا ALI TRAINER)</td>
+                <td><a href="https://github.com/ACDevkit/Kerosene" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donor Comparison Table -->
+    <section id="donors">
+      <div class="section-head">
+        <h2 data-i18n="donorTitle">🚘 جدول مقایسه خودروهای پایه (Donor Vehicles)</h2>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Donor</th>
+                <th data-i18n="thClass">سبک / کلاس</th>
+                <th data-i18n="thFit">امتیاز سازگاری</th>
+                <th data-i18n="thDonorNote">تجربه و توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="path-chip">greta</span></td>
+                <td data-i18n="dGretaC">سدان جمع‌وجور</td>
+                <td><span class="status-badge best" data-i18n="dBest">⭐ بهترین</span></td>
+                <td data-i18n="dGretaN">تمیزترین خروجی نهایی در تست واقعی با حداقل بیرون‌زدگی</td>
+              </tr>
+              <tr>
+                <td><span class="path-chip">sultan</span></td>
+                <td data-i18n="dSultanC">دو دیفرانسیل (AWD)</td>
+                <td><span class="status-badge ok" data-i18n="dGreat">✅ عالی</span></td>
+                <td data-i18n="dSultanN">هندلینگ متعادل، پایدار و تست‌شده با پیام موفقیت</td>
+              </tr>
+              <tr>
+                <td><span class="path-chip">schafter3</span></td>
+                <td data-i18n="dSchafC">سدان پرشتاب</td>
+                <td><span class="status-badge ok" data-i18n="dGood">✅ خوب</span></td>
+                <td data-i18n="dSchafN">گزینه پرسرعت برای رانندگی اسپرت</td>
+              </tr>
+              <tr>
+                <td><span class="path-chip">vstr</span></td>
+                <td data-i18n="dVstrC">سدان اسپرت سریع</td>
+                <td><span class="status-badge ok" data-i18n="dGood">✅ خوب</span></td>
+                <td data-i18n="dVstrN">شتاب بالا و صدای موتور جذاب</td>
+              </tr>
+              <tr>
+                <td><span class="path-chip">woodland</span></td>
+                <td data-i18n="dWoodC">کلاسیک / متفرقه</td>
+                <td><span class="status-badge warn" data-i18n="dMid">🟡 متوسط</span></td>
+                <td data-i18n="dWoodN">ممکن است در گام ۶ نیاز به مخفی‌سازی بیشتری داشته باشد</td>
+              </tr>
+              <tr>
+                <td><span class="path-chip">buffalo6</span></td>
+                <td data-i18n="dBufC">ماسل / قدرتی</td>
+                <td><span class="status-badge warn" data-i18n="dMid">🟡 متوسط</span></td>
+                <td data-i18n="dBufN">هندلینگ سنگین‌تر؛ با <span class="ar-chip">الموتر على السيارة</span> تراز بدنه را چک کنید</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span data-i18n="vehHeader">📄 خط آماده برای فایل vehicles.txt (اسپاون با Kerosene / منوی F4)</span>
+            <button class="copy-btn" type="button" data-copy="Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405" data-i18n="copyLine">کپی خط</button>
+          </div>
+          <pre><code>Coupes &amp; Sedans|pegout|0x6933BDCEB0D48ED1|name=Peugeot 405</code></pre>
+        </div>
+
+        <div class="warning-callout">
+          <div class="warning-icon" aria-hidden="true">🛑</div>
+          <div>
+            <h3 data-i18n="warnTitle">هشدار اجباری ایمنی سیو بازی (Black Screen)</h3>
+            <p data-i18n="warnDesc">
+              قبل از حذف مود پژو ۴۰۵ از تب <span class="ar-chip">سياراتي المركّبة</span>، <strong>حتماً خودرو را داخل بازی بفروشید و یک‌بار بازی را ذخیره (Save) کنید!</strong> حذف مستقیم ماشین Add-on وقتی هنوز در گاراژ یا سیو فعال است می‌تواند باعث صفحه سیاه هنگام لود سیو شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting Matrix -->
+    <section id="troubleshooting">
+      <div class="section-head">
+        <h2 data-i18n="faqTitle">🛠️ ماتریس عیب‌یابی سریع</h2>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thIssue">مشکل / خطا</th>
+                <th data-i18n="thCause">علت احتمالی</th>
+                <th data-i18n="thFix">راه‌حل قطعی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="i1">داشبورد یا بدنه بیرون زده</td>
+                <td data-i18n="c1">باقی ماندن قطعات Donor</td>
+                <td data-i18n="f1">در <span class="ar-chip pink">6. قطع سيارة اللعبة</span> موارد <span class="ar-chip pink">الشاصي</span>، <span class="ar-chip pink">الداخلية</span> و <span class="ar-chip pink">الشكمان</span> را حذف کنید و با <span class="ar-chip">الموتر على السيارة</span> چک کنید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="i2">نبود <span class="path-chip">carloader.dll</span></td>
+                <td data-i18n="c2">نصب ناقص لودر در پوشه فعال</td>
+                <td data-i18n="f2">فایل <span class="path-chip">carloader.dll</span> را در پوشه فعال <span class="path-chip">mods\</span> قرار دهید (در CarPorter چک کنید).</td>
+              </tr>
+              <tr>
+                <td data-i18n="i3">خطای <span class="path-chip">no model with this key</span></td>
+                <td data-i18n="c3">مسیر اشتباه یا کلید غلط</td>
+                <td data-i18n="f3">در <span class="ar-chip">⚙</span> مسیر حاوی <span class="path-chip">levels.rpf</span> را بدهید و با <span class="path-chip">pegout</span> یا <span class="path-chip">0x6933BDCEB0D48ED1</span> اسپاون کنید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="i4">کیفیت پایین بافت‌ها</td>
+                <td data-i18n="c4">نبودن تکسچر باکیفیت</td>
+                <td data-i18n="f4">فایل <span class="path-chip">+hi.ytd</span> را در آرشیو اصلی مود پژو ۴۰۵ خودتان بررسی کنید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="i5">تکرار <span class="path-chip">ViceHook.dll</span></td>
+                <td data-i18n="c5">کرش یا لود نشدن ترینر</td>
+                <td data-i18n="f5">فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> در محیط بازی نگه دارید.</td>
+              </tr>
+              <tr>
+                <td data-i18n="i6">صفحه سیاه هنگام لود سیو</td>
+                <td data-i18n="c6">حذف مود قبل از فروش ماشین</td>
+                <td data-i18n="f6">قبل از حذف از <span class="ar-chip">سياراتي المركّبة</span>، ماشین را داخل بازی بفروشید و Save بگیرید.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong data-i18n="disclaimerTitle">⚠️ سلب مسئولیت غیررسمی:</strong>
+        <span data-i18n="disclaimerText">
+          این صفحه صرفاً یک مستندسازی آموزشی و غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. هیچ فایل دارای کپی‌رایت، فایل بازی، dlc.rpf، مدل .yft/.ytd، فایل .dll یا فایل اجرایی شخص ثالث در این مخزن میزبانی یا توزیع نمی‌شود.
+        </span>
+      </div>
+      <div class="footer-links">
+        <span data-i18n="footerCopy">تحت مجوز MIT برای قالب HTML و مستندات.</span>
+        <div class="footer-refs">
+          <a href="https://github.com/ACDevkit/Kerosene" target="_blank" rel="noopener noreferrer">Kerosene ↗</a>
+          <a href="https://github.com/Parricidium/s21carloader/releases" target="_blank" rel="noopener noreferrer">s21carloader ↗</a>
+          <a href="https://github.com/Lqpv/Czft/releases" target="_blank" rel="noopener noreferrer">Czft Releases ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const i18n = {
+        fa: {
+          dir: "rtl",
+          toggleLabel: "English",
+          pageTitle: "🚗 راهنمای فارسی تبدیل پژو ۴۰۵ به GTA VI PC-Port | Czft v1.7.0",
+          brandTitle: "🚗 راهنمای پژو ۴۰۵ برای GTA VI",
+          navCzft: "راهنمای منوی عربی",
+          navGallery: "گالری مراحل",
+          navDonors: "مقایسه خودروها",
+          navFaq: "عیب‌یابی",
+          heroBadge: "⚠️ راهنمای غیررسمی فارسی جامعه کاربران • همراه فایل dlc.rpf کاربر",
+          heroTitle: "تبدیل و نصب پژو ۴۰۵ (GTA V) در پورت PC بازی GTA VI",
+          heroSubtitle: "آموزش کامل و تصویری ویژه فارسی‌زبانان: دقیقاً یاد بگیرید هر دکمه و منوی عربی برنامه Czft v1.7.0 چه معنایی دارد، چطور داشبورد و شاسی اضافه را حذف کنید و چطور پژو ۴۰۵ را روی VODKA / LarpMoreBetter با Kerosene اسپاون کنید.",
+          badgeSpawnName: "🔑 نام اسپاون (Spawn Name)",
+          badgeHash: "🔢 هش مدل (Model Hash)",
+          badgeBestDonor: "⭐ بهترین Donor تست‌شده",
+          badgeAltDonor: "⚡ جایگزین AWD / پرسرعت",
+          copyShort: "کپی",
+          copiedShort: "کپی شد",
+          copyLine: "کپی خط",
+          copiedLine: "کپی شد ✓",
+          czftGuideTitle: "🧭 راهنمای فارسی کار با محیط عربی Czft (چیکار کنید؟)",
+          czftGuidePill: "مهم‌ترین بخش برای فارسی‌زبانان",
+          statusRed: '🔴 وضعیت بالا سمت چپ: <span class="ar-chip red">ناقص إعداد</span> — تنظیم ناقص است! هنوز مسیر پوشه اصلی بازی حاوی <span class="path-chip">levels.rpf</span> انتخاب نشده است. روی آیکون <span class="ar-chip">⚙</span> کلیک کنید.',
+          statusGreen: '🟢 وضعیت بالا سمت چپ: <span class="ar-chip green">جاهز</span> — تنظیمات کامل است و برنامه آماده تبدیل و نصب پژو ۴۰۵ می‌باشد!',
+          thSection: "بخش",
+          thArabic: "دکمه / نوشته عربی در Czft",
+          thAction: "معنی و دقیقاً چیکار باید بکنید",
+          grpTop: "🔝 تنظیمات و تب‌های بالای برنامه",
+          secGear: "تنظیمات بالا چپ",
+          actGear: 'مسیر پوشه اصلی بازی حاوی <span class="path-chip">levels.rpf</span> را بدهید (<strong>نه</strong> پوشه لانچر!).',
+          secTab1: "تب اول بالا",
+          actTab1: "صفحه اصلی مبدل خودرو (جایی که مدل را تبدیل می‌کنید).",
+          secTab2: "تب دوم بالا",
+          actTab2: "لیست ماشین‌های نصب‌شده و محل حذف امن مود (بعد از فروش داخل بازی!).",
+          secTab3: "تب سوم بالا",
+          actTab3: "حالت دستی.",
+          secTab4: "تب چهارم بالا",
+          actTab4: "توضیحات، آموزش و تغییرات نسخه.",
+          grpSteps: "📋 مراحل ۷گانه ستون سمت راست",
+          actS1: 'فایل <span class="path-chip">dlc.rpf</span> مود پژو ۴۰۵ خودتان را بکشید و اینجا بیندازید.',
+          actS2: 'یک ماشین پایه با <strong>نقطه سبز</strong> انتخاب کنید (پیشنهادی: <span class="path-chip">greta</span>، <span class="path-chip">sultan</span> یا <span class="path-chip">schafter3</span>).',
+          actS3: 'اندازه و جهت خودرو (معمولاً روی <span class="path-chip">100%</span> باقی بماند).',
+          actS4: "تنظیم جای پلاک خودرو.",
+          actS5: "کالیژن / مدل برخورد خودرو.",
+          actS6: "<strong>مهم‌ترین بخش!</strong> قطعات اضافه ماشین پایه را مخفی/حذف کنید تا داشبورد و شاسی از پژو ۴۰۵ بیرون نزند.",
+          actS7: 'بررسی سلامت نهایی؛ وقتی سبز (<span class="ar-chip green">تمام</span>) شد یعنی همه‌چیز آماده است.',
+          grpStep6: "🧰 دکمه‌های گام ۶ (حذف قطعات هم‌پوشان)",
+          lblHide: "⚠️ حذف کنید",
+          lblHide2: "⚠️ حذف کنید",
+          lblHide3: "⚠️ حذف کنید",
+          actChassis: "شاسی ماشین پایه — <strong>حتماً حذف/خاموش کنید</strong> تا زیر بدنه بیرون نزند.",
+          actInterior: "داشبورد و کابین داخلی — <strong>حتماً حذف/خاموش کنید</strong> تا داخل کابین تداخل نداشته باشد.",
+          actExhaust: "اگزوز ماشین پایه — <strong>حذف/خاموش کنید</strong>.",
+          lblOpt: "اختیاری",
+          actEng: 'موتور (<span class="ar-chip">المكينة</span>) و کمک‌فنرها (<span class="ar-chip">المساعدات</span>) — فقط در صورت بیرون‌زدگی مخفی کنید.',
+          lblOpt2: "اختیاری",
+          actAxle: 'محورها (<span class="ar-chip">المحاور</span>) و باک (<span class="ar-chip">الخزان</span>).',
+          lblReset: "بازنشانی",
+          actReset: "اگر اشتباه حذف کردید، همه قطعات را برمی‌گرداند.",
+          grpBottom: "🎥 دکمه‌های پایین وسط (پیش‌نمایش سه‌بعدی)",
+          lblCheck: "چک تداخل",
+          actOverlay: "هر دو مدل را روی هم نمایش می‌دهد تا بیرون‌زدگی داشبورد و شاسی را ببینید.",
+          lblCol: "کالیژن",
+          actCol: "نمایش یا مخفی کردن لایه برخورد (Collision).",
+          lblColor: "رنگ",
+          actColor: "تغییر رنگ بدنه در پیش‌نمایش.",
+          lblCam: "دوربین",
+          actCam: "سه‌رخ / کنار / جلو / عقب / بالا / وسط.",
+          grpFinal: "🚀 کلیدهای نهایی پایین راست",
+          lblOn1: "✅ روشن کنید",
+          actInstall: "نصب مستقیم خودرو داخل پوشه بازی.",
+          lblOn2: "✅ روشن کنید",
+          actAddon: "اضافه کردن به‌عنوان ماشین جدید (Add-on) <strong>بدون جایگزین کردن</strong> ماشین اصلی بازی!",
+          lblGo: "🔥 شروع",
+          actConvert: "دکمه بزرگ نارنجی/صورتی — شروع تبدیل و نصب نهایی!",
+          galleryTitle: "🖼️ گالری تصویری مراحل (کلیک برای بزرگ‌نمایی)",
+          galleryPill: "✅ مسیرهای شخصی پاک‌سازی شده‌اند",
+          zoomHint: "🔍 بزرگ‌نمایی",
+          shot1Step: "گام ۱ — پیش‌نیازها",
+          shot1Title: "بررسی s21carloader و carloader.dll",
+          shot1Desc: 'در مدیریت پیش‌نیازها وضعیت <span class="path-chip">s21carloader.dll</span>، <span class="path-chip">s21carloader.ini</span> و <span class="path-chip">carloader.dll</span> را چک کنید تا فایل‌های لودر در <span class="path-chip">mods\\</span> حاضر باشند.',
+          shot2Step: "گام ۲ — رفع تداخل (محذوف 48)",
+          shot2Title: "حذف قطعات اضافه در قطع سيارة اللعبة",
+          shot2Desc: 'در گام ۶ قطعات <span class="ar-chip pink">الشاصي</span> و <span class="ar-chip pink">الشكمان</span> (و در صورت نیاز <span class="ar-chip pink">الداخلية</span>) را حذف کنید تا زیر بدنه و داخل کابین پژو ۴۰۵ کاملاً تمیز شود.',
+          shot3Step: "گام ۳ — آماده تبدیل",
+          shot3Title: "پیش‌نمایش تمیز روی greta",
+          shot3Desc: 'هر دو کلید <span class="ar-chip green">ركّبها في اللعبة</span> و <span class="ar-chip green">سيارة جديدة</span> روشن هستند، وضعیت <span class="ar-chip green">جاهز</span> است و روی <span class="ar-chip pink">حوّل وركّب</span> می‌زنیم.',
+          shot4Step: "گام ۴ — موفقیت و اسپاون",
+          shot4Title: "دریافت نام و هش اسپاون",
+          shot4Desc: 'پیام موفقیت نشان می‌دهد خودرو با نام <span class="path-chip">pegout</span> و هش <span class="path-chip">0x6933BDCEB0D48ED1</span> روی <span class="path-chip">sultan</span> به‌صورت Add-on ساخته شده است.',
+          launcherTitle: "✅ ماتریس پیش‌نیازها و پشتیبانی لانچرها",
+          thLauncher: "لانچر / ابزار",
+          thSupport: "وضعیت",
+          thNotes: "نکته کلیدی",
+          thLink: "لینک تأییدشده",
+          stFull: "✅ پشتیبانی کامل",
+          stCheck: "🟡 بررسی دستی",
+          stReq: "🔧 ابزار تبدیل",
+          stReq2: "📦 لودر خودرو",
+          stReq3: "🎮 ترینر اسپاون",
+          nVodka: 'سازگار با <span class="path-chip">s21carloader</span> و <span class="path-chip">carloader.dll</span>',
+          nLmb: 'دارای منوی اسپاون داخلی با کلید <span class="path-chip">F4</span>',
+          nCnf: 'از فعال بودن پوشه <span class="path-chip">mods\\</span> و <span class="path-chip">carloader.dll</span> مطمئن شوید',
+          nVic: 'فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> نگه دارید',
+          nDar: 'پوشه اصلی حاوی <span class="path-chip">levels.rpf</span> را در Czft بدهید',
+          nCzft: "تبدیل Add-on با رابط عربی",
+          nS21: "بارگذاری خودروهای جدید داخل بازی",
+          nKer: "اسپاون با هش یا نام (یا ALI TRAINER)",
+          donorTitle: "🚘 جدول مقایسه خودروهای پایه (Donor Vehicles)",
+          thClass: "سبک / کلاس",
+          thFit: "امتیاز سازگاری",
+          thDonorNote: "تجربه و توضیح",
+          dGretaC: "سدان جمع‌وجور", dBest: "⭐ بهترین", dGretaN: "تمیزترین خروجی نهایی در تست واقعی با حداقل بیرون‌زدگی",
+          dSultanC: "دو دیفرانسیل (AWD)", dGreat: "✅ عالی", dSultanN: "هندلینگ متعادل، پایدار و تست‌شده با پیام موفقیت",
+          dSchafC: "سدان پرشتاب", dGood: "✅ خوب", dSchafN: "گزینه پرسرعت برای رانندگی اسپرت",
+          dVstrC: "سدان اسپرت سریع", dVstrN: "شتاب بالا و صدای موتور جذاب",
+          dWoodC: "کلاسیک / متفرقه", dMid: "🟡 متوسط", dWoodN: "ممکن است در گام ۶ نیاز به مخفی‌سازی بیشتری داشته باشد",
+          dBufC: "ماسل / قدرتی", dBufN: 'هندلینگ سنگین‌تر؛ با <span class="ar-chip">الموتر على السيارة</span> تراز بدنه را چک کنید',
+          vehHeader: "📄 خط آماده برای فایل vehicles.txt (اسپاون با Kerosene / منوی F4)",
+          warnTitle: "هشدار اجباری ایمنی سیو بازی (Black Screen)",
+          warnDesc: 'قبل از حذف مود پژو ۴۰۵ از تب <span class="ar-chip">سياراتي المركّبة</span>، <strong>حتماً خودرو را داخل بازی بفروشید و یک‌بار بازی را ذخیره (Save) کنید!</strong> حذف مستقیم ماشین Add-on وقتی هنوز در گاراژ یا سیو فعال است می‌تواند باعث صفحه سیاه هنگام لود سیو شود.',
+          faqTitle: "🛠️ ماتریس عیب‌یابی سریع",
+          thIssue: "مشکل / خطا", thCause: "علت احتمالی", thFix: "راه‌حل قطعی",
+          i1: "داشبورد یا بدنه بیرون زده", c1: "باقی ماندن قطعات Donor", f1: 'در <span class="ar-chip pink">6. قطع سيارة اللعبة</span> موارد <span class="ar-chip pink">الشاصي</span>، <span class="ar-chip pink">الداخلية</span> و <span class="ar-chip pink">الشكمان</span> را حذف کنید و با <span class="ar-chip">الموتر على السيارة</span> چک کنید.',
+          i2: 'نبود <span class="path-chip">carloader.dll</span>', c2: "نصب ناقص لودر در پوشه فعال", f2: 'فایل <span class="path-chip">carloader.dll</span> را در پوشه فعال <span class="path-chip">mods\\</span> قرار دهید (در CarPorter چک کنید).',
+          i3: 'خطای <span class="path-chip">no model with this key</span>', c3: "مسیر اشتباه یا کلید غلط", f3: 'در <span class="ar-chip">⚙</span> مسیر حاوی <span class="path-chip">levels.rpf</span> را بدهید و با <span class="path-chip">pegout</span> یا <span class="path-chip">0x6933BDCEB0D48ED1</span> اسپاون کنید.',
+          i4: "کیفیت پایین بافت‌ها", c4: "نبودن تکسچر باکیفیت", f4: 'فایل <span class="path-chip">+hi.ytd</span> را در آرشیو اصلی مود پژو ۴۰۵ خودتان بررسی کنید.',
+          i5: 'تکرار <span class="path-chip">ViceHook.dll</span>', c5: "کرش یا لود نشدن ترینر", f5: 'فقط <strong>یک نسخه</strong> از <span class="path-chip">ViceHook.dll</span> در محیط بازی نگه دارید.',
+          i6: "صفحه سیاه هنگام لود سیو", c6: "حذف مود قبل از فروش ماشین", f6: 'قبل از حذف از <span class="ar-chip">سياراتي المركّبة</span>، ماشین را داخل بازی بفروشید و Save بگیرید.',
+          disclaimerTitle: "⚠️ سلب مسئولیت غیررسمی:",
+          disclaimerText: "این صفحه صرفاً یک مستندسازی غیررسمی از سوی جامعه کاربران است و هیچ وابستگی به Rockstar Games ندارد. فایل dlc.rpf موجود در downloads/ توسط خود کاربر ارائه شده است؛ هیچ فایل اصلی بازی یا فایل .dll شخص ثالث در این بسته قرار ندارد.",
+          dlTitle: "⬇️ دانلود مستقیم مود پژو ۴۰۵ (dlc.rpf)",
+          dlDesc: 'فایل dlc.rpf ارائه‌شده توسط کاربر برای استفاده در مرحله <span class="ar-chip">1. الموتر</span> برنامه Czft. نکته: به‌دلیل حجم بالای ۲۵ مگابایت، برای میزبانی روی GitHub از Releases یا Git CLI استفاده کنید.',
+          dlButton: "⬇️ دانلود dlc.rpf",
+          footerCopy: "تحت مجوز MIT برای قالب HTML و مستندات."
+        },
+        en: {
+          dir: "ltr",
+          toggleLabel: "فارسی",
+          pageTitle: "🚗 Peugeot 405 → GTA VI PC-Port Guide | Czft v1.7.0",
+          brandTitle: "🚗 Peugeot 405 GTA VI Guide",
+          navCzft: "Arabic UI Guide",
+          navGallery: "Gallery",
+          navDonors: "Donors",
+          navFaq: "Troubleshooting",
+          heroBadge: "⚠️ Unofficial Community Guide • Includes User-Provided dlc.rpf",
+          heroTitle: "Convert & Install a Peugeot 405 (GTA V) Mod in GTA VI PC-Port",
+          heroSubtitle: "Bilingual visual guide (Persian-first) showing every Arabic button in Czft v1.7.0, how to hide overlapping chassis/dashboard parts, and how to spawn the Peugeot 405 on VODKA / LarpMoreBetter with Kerosene.",
+          badgeSpawnName: "🔑 Spawn Name",
+          badgeHash: "🔢 Model Hash",
+          badgeBestDonor: "⭐ Best Tested Donor",
+          badgeAltDonor: "⚡ AWD / Fast Alternative",
+          copyShort: "Copy",
+          copiedShort: "Copied",
+          copyLine: "Copy Line",
+          copiedLine: "Copied ✓",
+          czftGuideTitle: "🧭 Complete Arabic Czft UI Guide (What to Click)",
+          czftGuidePill: "Every Arabic label explained",
+          statusRed: '🔴 Top-left status: <span class="ar-chip red">ناقص إعداد</span> — Incomplete setup! You have not selected the game folder containing <span class="path-chip">levels.rpf</span> yet. Click <span class="ar-chip">⚙</span>.',
+          statusGreen: '🟢 Top-left status: <span class="ar-chip green">جاهز</span> — Ready! Your game folder is configured and ready to convert.',
+          thSection: "Area",
+          thArabic: "Arabic Label in Czft",
+          thAction: "Meaning & What To Do",
+          grpTop: "🔝 Top Settings & Tabs",
+          secGear: "Top-left gear",
+          actGear: 'Point to the real game folder containing <span class="path-chip">levels.rpf</span> (<strong>not</strong> the launcher folder).',
+          secTab1: "Tab 1", actTab1: "Main converter workspace.",
+          secTab2: "Tab 2", actTab2: "Installed vehicles list & safe removal (sell in-game first!).",
+          secTab3: "Tab 3", actTab3: "Manual mode.",
+          secTab4: "Tab 4", actTab4: "Changelog & instructions.",
+          grpSteps: "📋 Right-Side Steps (1–7)",
+          actS1: 'Drop your own Peugeot 405 <span class="path-chip">dlc.rpf</span> file here.',
+          actS2: 'Select a green-dot donor (<span class="path-chip">greta</span>, <span class="path-chip">sultan</span>, or <span class="path-chip">schafter3</span>).',
+          actS3: 'Scale and orientation (usually keep <span class="path-chip">100%</span>).',
+          actS4: "License plate position.",
+          actS5: "Collision model.",
+          actS6: "<strong>Most important step!</strong> Hide overlapping donor parts so dashboard/chassis don't poke through.",
+          actS7: 'Final check — green <span class="ar-chip green">تمام</span> means good to go.',
+          grpStep6: "🧰 Step 6 Part Buttons",
+          lblHide: "⚠️ Hide", lblHide2: "⚠️ Hide", lblHide3: "⚠️ Hide",
+          actChassis: "Donor chassis — <strong>hide it</strong> to avoid underside clipping.",
+          actInterior: "Donor interior/dashboard — <strong>hide it</strong> to prevent cabin overlap.",
+          actExhaust: "Donor exhaust — <strong>hide it</strong>.",
+          lblOpt: "Optional", actEng: 'Engine (<span class="ar-chip">المكينة</span>) & shocks (<span class="ar-chip">المساعدات</span>).',
+          lblOpt2: "Optional", actAxle: 'Axles (<span class="ar-chip">المحاور</span>) & fuel tank (<span class="ar-chip">الخزان</span>).',
+          lblReset: "Reset", actReset: "Restore all hidden donor parts.",
+          grpBottom: "🎥 Bottom Viewer Controls",
+          lblCheck: "Overlay", actOverlay: "Show both models stacked together to spot clipping.",
+          lblCol: "Collision", actCol: "Toggle collision wireframe.",
+          lblColor: "Color", actColor: "Change preview paint color.",
+          lblCam: "Camera", actCam: "Angle / Side / Front / Rear / Top / Center.",
+          grpFinal: "🚀 Final Switches (Bottom-Right)",
+          lblOn1: "✅ Turn ON", actInstall: "Install directly into the game folder.",
+          lblOn2: "✅ Turn ON", actAddon: "Add as a new Add-on vehicle <strong>without replacing</strong> the donor car.",
+          lblGo: "🔥 Convert", actConvert: "Big orange/pink button — start conversion & install!",
+          galleryTitle: "🖼️ Visual Step-by-Step Gallery (Click to Zoom)",
+          galleryPill: "✅ Scrubbed of personal paths",
+          zoomHint: "🔍 Zoom",
+          shot1Step: "Step 1 — Prerequisites",
+          shot1Title: "Verify s21carloader & carloader.dll",
+          shot1Desc: 'Check <span class="path-chip">s21carloader.dll</span>, <span class="path-chip">s21carloader.ini</span>, and <span class="path-chip">carloader.dll</span> status inside your active <span class="path-chip">mods\\</span> folder.',
+          shot2Step: "Step 2 — Overlap Fix (48 Hidden)",
+          shot2Title: "Hide Parts in قطع سيارة اللعبة",
+          shot2Desc: 'Hide <span class="ar-chip pink">الشاصي</span> & <span class="ar-chip pink">الشكمان</span> (and <span class="ar-chip pink">الداخلية</span> as needed) to keep the Peugeot 405 body and cabin clean.',
+          shot3Step: "Step 3 — Ready to Convert",
+          shot3Title: "Clean Preview on greta",
+          shot3Desc: 'Both <span class="ar-chip green">ركّبها في اللعبة</span> and <span class="ar-chip green">سيارة جديدة</span> are ON, status is <span class="ar-chip green">جاهز</span>, ready for <span class="ar-chip pink">حوّل وركّب</span>.',
+          shot4Step: "Step 4 — Success & Spawn",
+          shot4Title: "Spawn Name & Hash Output",
+          shot4Desc: 'Popup confirms add-on creation as <span class="path-chip">pegout</span> with hash <span class="path-chip">0x6933BDCEB0D48ED1</span> on <span class="path-chip">sultan</span>.',
+          launcherTitle: "✅ Prerequisites & Launcher Support Matrix",
+          thLauncher: "Launcher / Tool", thSupport: "Status", thNotes: "Key Note", thLink: "Verified Link",
+          stFull: "✅ Full Support", stCheck: "🟡 Verify Manually", stReq: "🔧 Converter", stReq2: "📦 Car Loader", stReq3: "🎮 Spawner",
+          nVodka: 'Works with <span class="path-chip">s21carloader</span> & <span class="path-chip">carloader.dll</span>',
+          nLmb: 'Built-in spawner menu (<span class="path-chip">F4</span>)',
+          nCnf: 'Verify <span class="path-chip">mods\\</span> and <span class="path-chip">carloader.dll</span> are active',
+          nVic: 'Keep only <strong>one</strong> copy of <span class="path-chip">ViceHook.dll</span>',
+          nDar: 'Point Czft to the folder containing <span class="path-chip">levels.rpf</span>',
+          nCzft: "Add-on converter with Arabic UI",
+          nS21: "Loads add-on vehicles into the game",
+          nKer: "Spawn by hash/name (or ALI TRAINER)",
+          donorTitle: "🚘 Donor Vehicle Comparison Table",
+          thClass: "Class / Feel", thFit: "Fit", thDonorNote: "Notes",
+          dGretaC: "Compact Sedan", dBest: "⭐ Best", dGretaN: "Cleanest real-world fit with minimal overlap",
+          dSultanC: "Balanced AWD", dGreat: "✅ Great", dSultanN: "Stable AWD handling; verified conversion popup",
+          dSchafC: "Fast Sedan", dGood: "✅ Good", dSchafN: "Quicker sporty alternative",
+          dVstrC: "Sport Sedan", dVstrN: "High acceleration & sporty feel",
+          dWoodC: "Classic / Misc", dMid: "🟡 Medium", dWoodN: "May need extra hidden parts in Step 6",
+          dBufC: "Muscle / Heavy", dBufN: 'Check alignment with <span class="ar-chip">الموتر على السيارة</span>',
+          vehHeader: "📄 Ready-to-append vehicles.txt entry",
+          warnTitle: "Mandatory Save-Game Safety Warning (Black Screen)",
+          warnDesc: 'Before deleting the add-on from <span class="ar-chip">سياراتي المركّبة</span>, <strong>sell the car in-game and save first!</strong> Deleting an active add-on can cause black-screen save loads.',
+          faqTitle: "🛠️ Troubleshooting Matrix",
+          thIssue: "Issue / Error", thCause: "Likely Cause", thFix: "Fix",
+          i1: "Dashboard / body overlap", c1: "Visible donor meshes", f1: 'Hide <span class="ar-chip pink">الشاصي</span>, <span class="ar-chip pink">الداخلية</span> & <span class="ar-chip pink">الشكمان</span> in Step 6 and check <span class="ar-chip">الموتر على السيارة</span>.',
+          i2: 'Missing <span class="path-chip">carloader.dll</span>', c2: "Loader missing in active mods", f2: 'Place <span class="path-chip">carloader.dll</span> in your active <span class="path-chip">mods\\</span> folder.',
+          i3: '<span class="path-chip">no model with this key</span>', c3: "Wrong path or spawn key", f3: 'Point <span class="ar-chip">⚙</span> to <span class="path-chip">levels.rpf</span> folder and spawn <span class="path-chip">pegout</span> or <span class="path-chip">0x6933BDCEB0D48ED1</span>.',
+          i4: "Low texture quality", c4: "Missing hi-res textures", f4: 'Check for <span class="path-chip">+hi.ytd</span> inside your source Peugeot 405 mod archive.',
+          i5: 'Duplicate <span class="path-chip">ViceHook.dll</span>', c5: "Hook conflict / crash", f5: 'Keep <strong>only one</strong> copy of <span class="path-chip">ViceHook.dll</span>.',
+          i6: "Black-screen save load", c6: "Removed car while owned", f6: 'Always sell in-game and save before deleting from <span class="ar-chip">سياراتي المركّبة</span>.',
+          disclaimerTitle: "⚠️ Unofficial Community Disclaimer:",
+          disclaimerText: "This page is an unofficial community guide and is not affiliated with Rockstar Games. The dlc.rpf file inside downloads/ is user-provided; no base game assets or third-party .dll executables are included.",
+          dlTitle: "⬇️ Download Peugeot 405 Mod (dlc.rpf)",
+          dlDesc: 'User-provided dlc.rpf ready for step <span class="ar-chip">1. الموتر</span> in Czft. Note: over 25 MB, so publish via GitHub Releases or Git CLI rather than browser upload.',
+          dlButton: "⬇️ Download dlc.rpf",
+          footerCopy: "MIT Licensed documentation and HTML template."
+        }
+      };
+
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("langToggle");
+      const langToggleLabel = document.getElementById("langToggleLabel");
+      let currentLang = "fa";
+
+      function setLang(lang) {
+        currentLang = lang;
+        const dict = i18n[lang];
+        htmlEl.lang = lang;
+        htmlEl.dir = dict.dir;
+        document.title = dict.pageTitle;
+        langToggleLabel.textContent = dict.toggleLabel;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+      }
+
+      langToggle.addEventListener("click", () => setLang(currentLang === "fa" ? "en" : "fa"));
+
+      // Copy buttons
+      function doCopy(text, btn) {
+        const isLine = btn.classList.contains("copy-btn");
+        const finish = () => {
+          btn.textContent = i18n[currentLang][isLine ? "copiedLine" : "copiedShort"];
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = i18n[currentLang][isLine ? "copyLine" : "copyShort"];
+            btn.classList.remove("copied");
+          }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(finish).catch(() => fallback(text, finish));
+        } else {
+          fallback(text, finish);
+        }
+      }
+
+      function fallback(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => doCopy(btn.getAttribute("data-copy"), btn));
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCap = document.getElementById("lightboxCaption");
+      const lbClose = document.getElementById("lightboxClose");
+
+      function closeLb() {
+        lightbox.classList.remove("open");
+        lbImg.src = "";
+      }
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
+        el.addEventListener("click", () => {
+          lbImg.src = el.getAttribute("data-lightbox-src");
+          lbImg.alt = el.getAttribute("data-lightbox-caption") || "";
+          lbCap.textContent = el.getAttribute("data-lightbox-caption") || "";
+          lightbox.classList.add("open");
+        });
+      });
+
+      lbClose.addEventListener("click", closeLb);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLb();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLb();
+      });
+    })();
+  </script>
+</body>
+</html>
